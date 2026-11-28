@@ -6,6 +6,7 @@ use App\Entity\Users;
 use App\Form\UsersType;
 use App\Form\SignupType;
 use App\Repository\UsersRepository;
+use App\Service\UserDeletionService;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,8 +18,11 @@ use Symfony\Component\HttpFoundation\RequestStack;
 class UsersController extends AbstractController
 {
 
-    public function __construct(private RequestStack $requestStack, private ManagerRegistry $doctrine)
-    {
+    public function __construct(
+        private RequestStack $requestStack,
+        private ManagerRegistry $doctrine,
+        private UserDeletionService $userDeletion,
+    ) {
     }
 
     #[Route("/", name: "users_index", methods: ["GET"])]
@@ -253,6 +257,7 @@ class UsersController extends AbstractController
         return $this->render('users/show.html.twig', [
             'user' => $user,
             'isAdmin' => $this->isAdmin($currentUser),
+            'canDelete' => $this->canDeleteUser($currentUser, $user),
             'title'=>'Login',
             'head' => 'Login',
         ]);
@@ -295,12 +300,13 @@ class UsersController extends AbstractController
             'user' => $user,
             'form' => $form->createView(),
             'isAdmin' => $isAdmin,
+            'canDelete' => $this->canDeleteUser($currentUser, $user),
             'title'=>'Edit',
             'head' => 'Edit user',
         ]);
     }
 
-    #[Route("/{id}", name: "users_delete", methods: ["DELETE"])]
+    #[Route("/{id}", name: "users_delete", methods: ["POST"])]
     public function delete(Request $request, Users $user, UsersRepository $usersRepository): Response
     {
         $currentUser = $this->getCurrentUser($usersRepository);
@@ -310,11 +316,12 @@ class UsersController extends AbstractController
         if (!$this->isAdmin($currentUser)) {
             throw $this->createAccessDeniedException();
         }
+        if ($currentUser->getId() === $user->getId()) {
+            throw $this->createAccessDeniedException();
+        }
 
         if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->request->get('_token'))) {
-            $entityManager = $this->doctrine->getManager();
-            $entityManager->remove($user);
-            $entityManager->flush();
+            $this->userDeletion->delete($user);
         }
 
         return $this->redirectToRoute('users_index');
@@ -338,6 +345,11 @@ class UsersController extends AbstractController
     private function isAdmin(Users $user): bool
     {
         return $user->getLevel() === 'admin';
+    }
+
+    private function canDeleteUser(Users $currentUser, Users $targetUser): bool
+    {
+        return $this->isAdmin($currentUser) && $currentUser->getId() !== $targetUser->getId();
     }
 
     private function denyUnlessCanAccessUser(Users $currentUser, Users $targetUser): void

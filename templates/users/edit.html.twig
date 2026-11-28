@@ -7,9 +7,10 @@
 
     {{ include('users/_form.html.twig', {'button_label': 'Update'}) }}
 
-    <a href="{{ path('users_index') }}">back to list</a>
-
-    {% if isAdmin %}
-        {{ include('users/_delete_form.html.twig') }}
-    {% endif %}
+    <div class="form-group">
+        <a href="{{ path('users_index') }}">back to list</a>
+        {% if canDelete %}
+            {{ include('users/_delete_form.html.twig') }}
+        {% endif %}
+    </div>
 {% endblock %}
