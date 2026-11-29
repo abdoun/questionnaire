@@ -6,7 +6,7 @@ and collect responses from participants.
 
 ## Technology
 
-- PHP 8.4.27
+- PHP 8.4.28
 - Symfony 7.4 LTS
 - Doctrine ORM and Doctrine Migrations
 - MySQL-compatible database (the migrations use MySQL syntax)

@@ -12,7 +12,7 @@ RUN composer install \
     --optimize-autoloader \
     --no-scripts
 
-FROM php:8.4.27-apache
+FROM php:8.4.28-apache
 
 RUN apt-get update && apt-get install -y \
     libfreetype6-dev \
