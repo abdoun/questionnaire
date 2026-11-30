@@ -27,6 +27,9 @@ services:
     container_name: questionnaire-db
     restart: unless-stopped
 
+    # The tuned config settles around 120 MiB; this is a hard ceiling.
+    mem_limit: 256M
+
     ports:
       - "127.0.0.1:3307:3306"
 
@@ -38,6 +41,7 @@ services:
 
     volumes:
       - questionnaire_data:/var/lib/mysql
+      - ./docker/mysql/zz-minimal.cnf:/etc/mysql/conf.d/zz-minimal.cnf:ro
 
     healthcheck:
       test:

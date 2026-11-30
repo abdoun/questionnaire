@@ -60,6 +60,15 @@ and collect responses from participants.
 
    Open <http://127.0.0.1:8000> in your browser.
 
+## Docker / database memory
+
+The `database` service in `docker-compose.yml` uses `mysql:8.4`. Without tuning it
+reserves roughly 430 MiB (mostly `performance_schema` and InnoDB's default
+128 MiB buffer pool + 64 MiB log buffer). `docker/mysql/zz-minimal.cnf` is mounted
+read-only into `/etc/mysql/conf.d/` and lowers those defaults, bringing steady-state
+usage down to about 120 MiB. A `mem_limit: 256M` caps the container as a safety net.
+Raise these values if the workload grows.
+
 ## Tests
 
 Run the PHPUnit test suite with:

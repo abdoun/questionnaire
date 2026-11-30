@@ -1,0 +1,31 @@
+[mysqld]
+# Memory-focused tuning for this small questionnaire instance.
+# The "zz-" prefix makes this file load last in /etc/mysql/conf.d/,
+# so it overrides the mysql:8.4 image defaults.
+
+# With defaults, performance_schema alone reserves ~225 MB.
+performance_schema = OFF
+
+# InnoDB caches. Image defaults here were 128 MB buffer pool + 64 MB log buffer.
+innodb_buffer_pool_size = 32M
+innodb_buffer_pool_instances = 1
+innodb_log_buffer_size = 8M
+
+# Per-connection and table caches. Defaults scale with max_connections=151
+# and table_open_cache=4000, which is far more than this app needs.
+max_connections = 30
+thread_cache_size = 4
+table_open_cache = 64
+table_definition_cache = 64
+table_open_cache_instances = 1
+sort_buffer_size = 256K
+join_buffer_size = 256K
+read_buffer_size = 128K
+read_rnd_buffer_size = 256K
+tmp_table_size = 16M
+max_heap_table_size = 16M
+
+# All app tables are InnoDB, so the MyISAM key cache can be tiny.
+key_buffer_size = 16K
+
+max_allowed_packet = 16M
