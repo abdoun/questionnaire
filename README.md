@@ -66,7 +66,8 @@ The `database` service in `docker-compose.yml` uses `mysql:8.4`. Without tuning 
 reserves roughly 430 MiB (mostly `performance_schema` and InnoDB's default
 128 MiB buffer pool + 64 MiB log buffer). `docker/mysql/zz-minimal.cnf` is mounted
 read-only into `/etc/mysql/conf.d/` and lowers those defaults, bringing steady-state
-usage down to about 120 MiB. A `mem_limit: 256M` caps the container as a safety net.
+usage down to about 100 MiB. `MALLOC_ARENA_MAX=2` keeps glibc from creating one malloc
+arena per CPU core, and `mem_limit: 256M` caps the container as a safety net.
 Raise these values if the workload grows.
 
 ## Tests
