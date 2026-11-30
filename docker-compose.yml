@@ -27,8 +27,8 @@ services:
     container_name: questionnaire-db
     restart: unless-stopped
 
-    # The tuned config settles around 120 MiB; this is a hard ceiling.
-    mem_limit: 256M
+    # The tuned config settles around 100 MiB; this is a hard ceiling.
+    mem_limit: 160M
 
     ports:
       - "127.0.0.1:3307:3306"
