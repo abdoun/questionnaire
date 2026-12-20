@@ -3,6 +3,7 @@ namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 
 
@@ -10,7 +11,7 @@ class Page extends AbstractController
 {
    
 
-    public function __construct()
+    public function __construct(private TranslatorInterface $translator)
     {
         
     }
@@ -18,7 +19,7 @@ class Page extends AbstractController
     public function index() 
     {
         return $this->render('base.html.twig',[
-            'title'=>'Questionnaire'
+            'title'=>$this->translator->trans('app.name')
         ]);
     }
 
@@ -26,7 +27,7 @@ class Page extends AbstractController
     public function about() 
     {
         return $this->render('Page/about.html.twig',[
-            'title'=>'About',
+            'title'=>$this->translator->trans('about.title'),
             'body'=>'About'
         ]);
     }
@@ -35,7 +36,7 @@ class Page extends AbstractController
     public function privacy()
     {
         return $this->render('Page/privacy.html.twig', [
-            'title' => 'Privacy notice',
+            'title' => $this->translator->trans('privacy.title'),
         ]);
     }
     

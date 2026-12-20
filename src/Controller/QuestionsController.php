@@ -12,13 +12,17 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route("/questions")]
 class QuestionsController extends AbstractController
 {
 
-    public function __construct(private RequestStack $requestStack, private ManagerRegistry $doctrine)
-    {
+    public function __construct(
+        private RequestStack $requestStack,
+        private ManagerRegistry $doctrine,
+        private TranslatorInterface $translator,
+    ) {
     }
     
 
@@ -49,16 +53,16 @@ class QuestionsController extends AbstractController
         $msg_class = 'light';        
         $question = new Questions();
         if($request->get('question_text')=='') {
-            $msg = 'Sorry, you have not filled the required fields!';
+            $msg = $this->translator->trans('msg.required_fields');
             $msg_class = 'danger';
         } else {
            
             $entityManager = $this->doctrine->getManager();
-            $msg = 'the step have been just added';
+            $msg = $this->translator->trans('msg.question.added');
 
             if($request->get('id')!='') {
                 $question = $entityManager->getRepository(Questions::class)->find($request->get('id'));
-                $msg = 'the Question have been just updated';
+                $msg = $this->translator->trans('msg.question.updated');
             }
             $question->setQuestionType($request->get('question_type'));
             $question->setActive(($request->get('active') ? true : false));
@@ -113,8 +117,8 @@ class QuestionsController extends AbstractController
 
         return $this->render('questions/index.html.twig', [
             'controller_name' => 'QuestionsController',
-            'title' => 'Questionnaires',
-            'head' => 'Userarea hallo: '.$this->requestStack->getSession()->get('username'),
+            'title' => $this->translator->trans('common.questions'),
+            'head' => $this->translator->trans('admin.userarea_hello', ['%username%' => $this->requestStack->getSession()->get('username')]),
             'step' => $step,
             'questions' => $questions,
             'answerCount' => $answerCount,

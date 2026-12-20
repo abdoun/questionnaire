@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app.request.locale }}" dir="{{ app.request.locale == 'ar' ? 'rtl' : 'ltr' }}">
 
 <head>
 
@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
 
-  <title>{{ title}}</title>
+  <title>{{ title|default('app.name'|trans) }}</title>
   <link rel="icon" href="{{asset('icons8-questionnaire-32.png')}}" type="image/gif" sizes="16x16">
   <!-- Bootstrap core CSS -->
   <link href="{{asset('vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
@@ -23,31 +23,43 @@
   <!-- Navigation -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
     <div class="container">
-      <a class="navbar-brand" href="{{path('homepage')}}">Questionnaire</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+      <a class="navbar-brand" href="{{path('homepage')}}">{{ 'app.name'|trans }}</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="{{ 'common.toggle_navigation'|trans }}">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav ml-auto">
           <li class="nav-item {% if app.request.get('_route')=='homepage' %}active{% endif %}">
-            <a class="nav-link" href="{{path('homepage')}}">Home
+            <a class="nav-link" href="{{path('homepage')}}">{{ 'nav.home'|trans }}
                 {% if app.request.get('_route')=='homepage' %}
-                    <span class="sr-only">(current)</span>
+                    <span class="sr-only">({{ 'common.current'|trans }})</span>
                 {% endif %}
             </a>
           </li>
           <li class="nav-item {% if app.request.get('_route')=='about' %}active{% endif %}">
-            <a class="nav-link" href="{{path('about')}}">About
+            <a class="nav-link" href="{{path('about')}}">{{ 'nav.about'|trans }}
                 {% if app.request.get('_route')=='about' %}
-                    <span class="sr-only">(current)</span>
+                    <span class="sr-only">({{ 'common.current'|trans }})</span>
                 {% endif %}
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="{{path('questionnaires_browse')}}">Questionnaires</a>
+            <a class="nav-link" href="{{path('questionnaires_browse')}}">{{ 'nav.questionnaires'|trans }}</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <span class="fa fa-language" aria-hidden="true"></span> {{ app.request.locale|upper }}
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="languageDropdown">
+              {% for code, label in {'en': 'English', 'de': 'Deutsch', 'tr': 'Türkçe', 'ar': 'العربية'} %}
+                <a class="dropdown-item locale-link{{ app.request.locale == code ? ' active' : '' }}"
+                   href="{{ path('locale_switch', {'locale': code, 'target': app.request.requestUri}) }}"
+                   data-locale="{{ code }}" hreflang="{{ code }}" lang="{{ code }}">{{ label }}</a>
+              {% endfor %}
+            </div>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="{% if app.session.get('username')!=null %} {{path('users_signout')}} {% else %} {{path('users_login')}} {% endif %}">{% if app.session.get('username')!=null %} Logout {% else %} Login{% endif %}</a>
+            <a class="nav-link" href="{% if app.session.get('username')!=null %} {{path('users_signout')}} {% else %} {{path('users_login')}} {% endif %}">{% if app.session.get('username')!=null %} {{ 'nav.logout'|trans }} {% else %} {{ 'nav.login'|trans }}{% endif %}</a>
           </li>
         </ul>
       </div>
@@ -57,29 +69,27 @@
   <!-- Page Content -->
   <div class="container">
     <div id="demo-notice" class="alert alert-warning mt-4 mb-0" role="note">
-      <strong>Demo application:</strong> This app is for demonstration purposes
-      only. Please do not enter any real or personal data.
+      <strong>{{ 'demo.title'|trans }}</strong> {{ 'demo.text'|trans }}
     </div>
     <div id="privacy-notice" class="alert alert-info alert-dismissible mt-2 mb-0" role="note">
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <button type="button" class="close" data-dismiss="alert" aria-label="{{ 'common.close'|trans }}">
         <span aria-hidden="true">&times;</span>
       </button>
-      This application uses necessary session cookies and stores questionnaire
-      responses. No external analytics or tracking services are currently used.
-      <a href="{{ path('privacy') }}" class="alert-link">Privacy notice</a>
+      {{ 'notice.text'|trans }}
+      <a href="{{ path('privacy') }}" class="alert-link">{{ 'notice.link'|trans }}</a>
     </div>
   {% block usermenu %}{% endblock %}
     {% block body %}
     <!-- Heading Row -->
     <div class="row align-items-center my-5">
       <div class="col-lg-7">
-        <img class="img-fluid rounded mb-4 mb-lg-0" src="{{ asset('images/questionnaire-illustration.svg') }}" alt="Illustration of a questionnaire with completed responses">
+        <img class="img-fluid rounded mb-4 mb-lg-0" src="{{ asset('images/questionnaire-illustration.svg') }}" alt="{{ 'home.illustration_alt'|trans }}">
       </div>
       <!-- /.col-lg-8 -->
       <div class="col-lg-5">
-        <h1 class="font-weight-light">Good questions lead to useful answers</h1>
-        <p>Create questionnaires, organize questions into steps, and invite people to share their responses. Browse active questionnaires or sign in to manage your own.</p>
-        <a class="btn btn-primary" href="{{ path('questionnaires_browse') }}">Browse questionnaires</a>
+        <h1 class="font-weight-light">{{ 'home.title'|trans }}</h1>
+        <p>{{ 'home.intro'|trans }}</p>
+        <a class="btn btn-primary" href="{{ path('questionnaires_browse') }}">{{ 'home.browse'|trans }}</a>
       </div>
       <!-- /.col-md-4 -->
     </div>
@@ -88,7 +98,7 @@
     <!-- Call to Action Well -->
     <div class="card text-white bg-secondary my-5 py-4 text-center">
       <div class="card-body">
-        <p class="text-white m-0">Have a few questions to ask? Build a questionnaire and make it available for people to complete.</p>
+        <p class="text-white m-0">{{ 'home.cta'|trans }}</p>
       </div>
     </div>
 
@@ -97,11 +107,11 @@
       <div class="col-md-4 mb-5">
         <div class="card h-100">
           <div class="card-body">
-            <h2 class="card-title">Create</h2>
-            <p class="card-text">Set up a questionnaire, arrange it into steps, and add questions and answer options.</p>
+            <h2 class="card-title">{{ 'home.create.title'|trans }}</h2>
+            <p class="card-text">{{ 'home.create.text'|trans }}</p>
           </div>
           <div class="card-footer">
-            <a href="{{ path('users_login') }}" class="btn btn-primary btn-sm">Sign in</a>
+            <a href="{{ path('users_login') }}" class="btn btn-primary btn-sm">{{ 'home.create.link'|trans }}</a>
           </div>
         </div>
       </div>
@@ -109,11 +119,11 @@
       <div class="col-md-4 mb-5">
         <div class="card h-100">
           <div class="card-body">
-            <h2 class="card-title">Participate</h2>
-            <p class="card-text">Explore active questionnaires and share your perspective by answering their questions.</p>
+            <h2 class="card-title">{{ 'home.participate.title'|trans }}</h2>
+            <p class="card-text">{{ 'home.participate.text'|trans }}</p>
           </div>
           <div class="card-footer">
-            <a href="{{ path('questionnaires_browse') }}" class="btn btn-primary btn-sm">Browse</a>
+            <a href="{{ path('questionnaires_browse') }}" class="btn btn-primary btn-sm">{{ 'home.participate.link'|trans }}</a>
           </div>
         </div>
       </div>
@@ -121,11 +131,11 @@
       <div class="col-md-4 mb-5">
         <div class="card h-100">
           <div class="card-body">
-            <h2 class="card-title">Review responses</h2>
-            <p class="card-text">Keep questionnaire responses together and review the answers submitted by participants.</p>
+            <h2 class="card-title">{{ 'home.review.title'|trans }}</h2>
+            <p class="card-text">{{ 'home.review.text'|trans }}</p>
           </div>
           <div class="card-footer">
-            <a href="{{ path('users_login') }}" class="btn btn-primary btn-sm">Get started</a>
+            <a href="{{ path('users_login') }}" class="btn btn-primary btn-sm">{{ 'home.review.link'|trans }}</a>
           </div>
         </div>
       </div>
@@ -140,33 +150,131 @@
   <!-- Footer -->
   <footer class="py-5 bg-dark">
     <div class="container">
-      <p class="m-0 text-center text-white">Questionnaire &middot; Exercise project, 2020</p>
+      <p class="m-0 text-center text-white">{{ 'footer.tagline'|trans }}</p>
       <p class="m-0 mt-2 text-center">
-        <a class="text-white" href="{{ path('privacy') }}">Privacy notice</a>
+        <a class="text-white" href="{{ path('privacy') }}">{{ 'footer.privacy'|trans }}</a>
+        <span class="text-white-50 mx-2">&middot;</span>
+        <a class="text-white" href="https://abdullah-alaswad.link/impressum" rel="noopener">{{ 'footer.imprint'|trans }}</a>
+        <span class="text-white-50 mx-2">&middot;</span>
+        <button type="button" class="btn btn-link text-white p-0 align-baseline" id="consent-settings">{{ 'footer.cookie_settings'|trans }}</button>
       </p>
     </div>
     <!-- /.container -->
   </footer>
+
+  <!-- Consent for optional browser storage -->
+  <div id="consent-banner" class="fixed-bottom bg-white border-top shadow-sm py-3" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+    <div class="container">
+      <div class="d-md-flex align-items-md-center justify-content-md-between">
+        <div class="pr-md-4">
+          <h2 id="consent-title" class="h6 mb-1">{{ 'consent.title'|trans }}</h2>
+          <p id="consent-text" class="mb-0 small">
+            {{ 'consent.text'|trans }}
+            <a href="{{ path('privacy') }}">{{ 'consent.privacy_link'|trans }}</a>
+          </p>
+        </div>
+        <div class="mt-3 mt-md-0 flex-shrink-0">
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="consent-decline">{{ 'consent.decline'|trans }}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="consent-accept">{{ 'consent.accept'|trans }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Bootstrap core JavaScript -->
   <script src="{{asset('vendor/jquery/jquery.min.js')}}"></script>
   <script src="{{asset('vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
   <script>
     $(function () {
-      var cookieName = 'questionnaire_notice_dismissed';
+      var consentKey = 'questionnaire_consent';
+      var noticeCookie = 'questionnaire_notice_dismissed';
+      var localeCookie = 'questionnaire_locale';
+      var banner = $('#consent-banner');
       var notice = $('#privacy-notice');
-      var isDismissed = document.cookie.split(';').some(function (cookie) {
-        return cookie.trim().indexOf(cookieName + '=') === 0;
+      var consent = null;
+
+      try {
+        consent = window.localStorage.getItem(consentKey);
+      } catch (e) {
+        consent = null;
+      }
+
+      function readCookie(name) {
+        return document.cookie.split(';').some(function (cookie) {
+          return cookie.trim().indexOf(name + '=') === 0;
+        });
+      }
+
+      function deleteCookie(name) {
+        document.cookie = name + '=; max-age=0; path=/';
+      }
+
+      function setCookie(name, value, maxAge) {
+        document.cookie = name + '=' + encodeURIComponent(value) + '; max-age=' + maxAge + '; path=/; SameSite=Lax' +
+          (window.location.protocol === 'https:' ? '; Secure' : '');
+      }
+
+      function hasConsent() {
+        return consent === 'accepted';
+      }
+
+      function setConsent(value) {
+        consent = value;
+        try {
+          window.localStorage.setItem(consentKey, value);
+        } catch (e) {
+          // Storage may be unavailable (for example in private mode); the
+          // choice then applies to this page view only.
+        }
+        if (!hasConsent()) {
+          deleteCookie(noticeCookie);
+          deleteCookie(localeCookie);
+        } else {
+          setCookie(localeCookie, document.documentElement.lang, 31536000);
+        }
+        banner.attr('hidden', true).hide();
+      }
+
+      if (consent === 'accepted' || consent === 'declined') {
+        banner.hide();
+      } else {
+        banner.removeAttr('hidden').show();
+      }
+
+      $('#consent-accept').on('click', function () {
+        setConsent('accepted');
       });
 
-      if (isDismissed) {
+      $('#consent-decline').on('click', function () {
+        setConsent('declined');
+      });
+
+      $('#consent-settings').on('click', function (event) {
+        event.preventDefault();
+        try {
+          window.localStorage.removeItem(consentKey);
+        } catch (e) {
+          // Ignore unavailable storage.
+        }
+        consent = null;
+        banner.removeAttr('hidden').show();
+      });
+
+      $('.locale-link').on('click', function () {
+        if (hasConsent()) {
+          setCookie(localeCookie, $(this).data('locale'), 31536000);
+        }
+      });
+
+      if (readCookie(noticeCookie)) {
         notice.hide();
-        return;
       }
 
       notice.on('close.bs.alert', function () {
-        document.cookie = cookieName + '=1; max-age=604800; path=/; SameSite=Lax' +
-          (window.location.protocol === 'https:' ? '; Secure' : '');
+        if (!hasConsent()) {
+          return;
+        }
+        setCookie(noticeCookie, '1', 604800);
       });
     });
   </script>

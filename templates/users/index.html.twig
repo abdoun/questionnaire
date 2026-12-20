@@ -1,22 +1,22 @@
-{% extends "users/dashboard.html.twig" %}
+{% extends 'users/dashboard.html.twig' %}
 
-{% block title %}Users index{% endblock %}
+{% block title %}{{ 'users.index_title'|trans }}{% endblock %}
 
 {% block body %}
 
-    <h4>Users index</h4>
+    <h4>{{ 'users.index_heading'|trans }}</h4>
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>Username</th>
+                <th>{{ 'common.id'|trans }}</th>
+                <th>{{ 'common.username'|trans }}</th>
                 
-                <th>Email</th>
+                <th>{{ 'common.email'|trans }}</th>
                 {% if isAdmin %}
-                    <th>Active</th>
-                    <th>Level</th>
+                    <th>{{ 'common.active'|trans }}</th>
+                    <th>{{ 'common.level'|trans }}</th>
                 {% endif %}
-                <th>actions</th>
+                <th>{{ 'common.actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -27,23 +27,23 @@
                 
                 <td>{{ user.email }}</td>
                 {% if isAdmin %}
-                    <td>{{ user.active ? 'Yes' : 'No' }}</td>
+                    <td>{{ user.active ? 'common.yes'|trans : 'common.no'|trans }}</td>
                     <td>{{ user.level }}</td>
                 {% endif %}
                 <td>
-                    <a href="{{ path('users_show', {'id': user.id}) }}">show</a>
-                    <a href="{{ path('users_edit', {'id': user.id}) }}">edit</a>
+                    <a href="{{ path('users_show', {'id': user.id}) }}">{{ 'common.show'|trans }}</a>
+                    <a href="{{ path('users_edit', {'id': user.id}) }}">{{ 'common.edit'|trans }}</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="{{ isAdmin ? 6 : 4 }}">no records found</td>
+                <td colspan="{{ isAdmin ? 6 : 4 }}">{{ 'common.no_records'|trans }}</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
     {% if isAdmin %}
-        <a href="{{ path('users_new') }}">Create new</a>
+        <a href="{{ path('users_new') }}">{{ 'common.create_new'|trans }}</a>
     {% endif %}
 {% endblock %}

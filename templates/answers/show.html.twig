@@ -3,8 +3,8 @@
   <thead>
     <tr>
       <th scope="col">#</th>
-      <th scope="col">Name</th>
-      <th scope="col">Answer</th>
+      <th scope="col">{{ 'common.name'|trans }}</th>
+      <th scope="col">{{ 'common.answer'|trans }}</th>
     </tr>
   </thead>
   <tbody>
@@ -16,7 +16,7 @@
         </tr>
     {% else %}
         <tr>
-            <td colspan='3'>No answers have been found.</td>
+            <td colspan='3'>{{ 'common.no_answers'|trans }}</td>
         </tr>
     {% endfor %}
   </tbody>

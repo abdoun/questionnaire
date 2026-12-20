@@ -10,12 +10,16 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use App\Entity\Questions;
 use App\Entity\Suggestions;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route("/suggestions")]
 class SuggestionsController extends AbstractController
 {
-    public function __construct(private RequestStack $requestStack, private ManagerRegistry $doctrine)
-    {
+    public function __construct(
+        private RequestStack $requestStack,
+        private ManagerRegistry $doctrine,
+        private TranslatorInterface $translator,
+    ) {
     }
 
 #[Route("/new", name: "suggestions_new", methods: ["GET"])]
@@ -45,16 +49,16 @@ class SuggestionsController extends AbstractController
         $msg_class = 'light';        
         $suggestion = new Suggestions();
         if($request->get('answer')=='') {
-            $msg = 'Sorry, you have not filled the required fields!';
+            $msg = $this->translator->trans('msg.required_fields');
             $msg_class = 'danger';
         } else {
             //$suggestion = new Suggestions();
             $entityManager = $this->doctrine->getManager();
-            $msg = 'the step have been just added';
+            $msg = $this->translator->trans('msg.suggestion.added');
 
             if($request->get('id')!='') {
                 $suggestion = $entityManager->getRepository(Suggestions::class)->find($request->get('id'));
-                $msg = 'the Question have been just updated';
+                $msg = $this->translator->trans('msg.suggestion.updated');
             }
             $suggestion->setAnswer($request->get('answer'));
             $suggestion->setActive(($request->get('active') ? true : false));
@@ -100,8 +104,8 @@ class SuggestionsController extends AbstractController
 
         return $this->render('suggestions/index.html.twig', [
             'controller_name' => 'SuggestionsController',
-            'title' => 'Questionnaires',
-            'head' => 'Userarea hallo: '.$this->requestStack->getSession()->get('username'),
+            'title' => $this->translator->trans('common.suggestions'),
+            'head' => $this->translator->trans('admin.userarea_hello', ['%username%' => $this->requestStack->getSession()->get('username')]),
             'question' => $question,
             'suggestions' => $suggestions
         ]);

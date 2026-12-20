@@ -1,0 +1,4 @@
+"This value should not be blank.": "Bu değer boş bırakılamaz."
+"This value is not a valid email address.": "Bu geçerli bir e-posta adresi değil."
+"This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.": "Bu değer çok kısa. En az {{ limit }} karakter içermelidir.|Bu değer çok kısa. En az {{ limit }} karakter içermelidir."
+"This value is too long. It should have {{ limit }} character or less.|This value is too long. It should have {{ limit }} characters or less.": "Bu değer çok uzun. En fazla {{ limit }} karakter içermelidir.|Bu değer çok uzun. En fazla {{ limit }} karakter içermelidir."

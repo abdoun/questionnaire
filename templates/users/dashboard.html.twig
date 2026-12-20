@@ -1,34 +1,34 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Users index{% endblock %}
+{% block title %}{{ 'admin.dashboard'|trans }}{% endblock %}
 {% block usermenu %} 
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <a class="navbar-brand" href="{{path('users_dashboard')}}">{{head}}</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ 'common.toggle_navigation'|trans }}">
         <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item active">
-                <a class="nav-link" href="{{path('users_index')}}">Users <span class="sr-only">(current)</span></a>
+                <a class="nav-link" href="{{path('users_index')}}">{{ 'admin.users'|trans }} <span class="sr-only">({{ 'common.current'|trans }})</span></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="{{path('questionnaires')}}">Qustionnaires</a>
+                <a class="nav-link" href="{{path('questionnaires')}}">{{ 'admin.questionnaires'|trans }}</a>
             </li>
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Dropdown
+                {{ 'admin.dropdown'|trans }}
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                <a class="dropdown-item" href="#">Action</a>
-                <a class="dropdown-item" href="#">Another action</a>
+                <a class="dropdown-item" href="#">{{ 'admin.action'|trans }}</a>
+                <a class="dropdown-item" href="#">{{ 'admin.another_action'|trans }}</a>
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="#">Something else here</a>
+                <a class="dropdown-item" href="#">{{ 'admin.something_else'|trans }}</a>
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link disabled" href="#">Disabled</a>
+                <a class="nav-link disabled" href="#">{{ 'admin.disabled'|trans }}</a>
             </li>
         </ul>
 
@@ -38,6 +38,6 @@
 {% block body %}
     
 
-    <h4>Dashboard</h4>
+    <h4>{{ 'admin.dashboard'|trans }}</h4>
 
 {% endblock %}

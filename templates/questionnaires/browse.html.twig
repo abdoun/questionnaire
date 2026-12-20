@@ -11,17 +11,15 @@
             <p class="card-text">{{ questionnaire.description }}</p>
           </div>
           <div class="card-footer">
-            <a href="{{ path('attenders_start', {'id': questionnaire.id}) }}" class="btn btn-primary btn-sm">start</a>
-            active on {{questionnaire.publishDate|date('Y-m-d')}}
+            <a href="{{ path('attenders_start', {'id': questionnaire.id}) }}" class="btn btn-primary btn-sm">{{ 'questionnaire.start'|trans }}</a>
+            {{ 'questionnaire.active_on'|trans({'%date%': questionnaire.publishDate|date('Y-m-d')}) }}
           </div>
         </div>
       </div>
       {% else %}
-        <div class='col-12'>No active questionnaires have been found.</div>
+        <div class='col-12'>{{ 'common.no_active_questionnaires'|trans }}</div>
     {% endfor %}  
 
     </div>
     <!-- /.row -->
   {% endblock %}
-
- 

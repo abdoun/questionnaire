@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello AttendersController!{% endblock %}
+{% block title %}{{ 'app.name'|trans }}{% endblock %}
 
 {% block body %}
 <style>
@@ -9,12 +9,12 @@
 </style>
 
 <div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <h1>{{ 'placeholder.hello'|trans({'%name%': controller_name}) }}! ✅</h1>
 
-    This friendly message is coming from:
+    {{ 'placeholder.from'|trans }}
     <ul>
-        <li>Your controller at <code><a href="{{ '/mnt/c/dev/www/symfony/questionnaire/src/Controller/AttendersController.php'|file_link(0) }}">src/Controller/AttendersController.php</a></code></li>
-        <li>Your template at <code><a href="{{ '/mnt/c/dev/www/symfony/questionnaire/templates/attenders/index.html.twig'|file_link(0) }}">templates/attenders/index.html.twig</a></code></li>
+        <li>{{ 'placeholder.controller'|trans }} <code><a href="{{ '/mnt/c/dev/www/symfony/questionnaire/src/Controller/AttendersController.php'|file_link(0) }}">src/Controller/AttendersController.php</a></code></li>
+        <li>{{ 'placeholder.template'|trans }} <code><a href="{{ '/mnt/c/dev/www/symfony/questionnaire/templates/attenders/index.html.twig'|file_link(0) }}">templates/attenders/index.html.twig</a></code></li>
     </ul>
 </div>
 {% endblock %}

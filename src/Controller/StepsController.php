@@ -10,12 +10,16 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route("/steps")]
 class StepsController extends AbstractController
 {
-    public function __construct(private RequestStack $requestStack, private ManagerRegistry $doctrine)
-    {
+    public function __construct(
+        private RequestStack $requestStack,
+        private ManagerRegistry $doctrine,
+        private TranslatorInterface $translator,
+    ) {
     }
 
     #[Route("/update", name: "steps_update", methods: ["GET","POST"])]
@@ -25,16 +29,16 @@ class StepsController extends AbstractController
         $msg_class = 'light';        
         $step = new Steps();
         if($request->get('name')=='') {
-            $msg = 'Sorry, you have not filled the required fields!';
+            $msg = $this->translator->trans('msg.required_fields');
             $msg_class = 'danger';
         } else {
             
             $entityManager = $this->doctrine->getManager();
-            $msg = 'the step have been just added';
+            $msg = $this->translator->trans('msg.step.added');
 
             if($request->get('id')!='') {
                 $step = $entityManager->getRepository(Steps::class)->find($request->get('id'));
-                $msg = 'the Questionnaire have been just updated';
+                $msg = $this->translator->trans('msg.step.updated');
             }
             $step->setSort($request->get('sort'));
             $step->setName($request->get('name'));
@@ -102,8 +106,8 @@ class StepsController extends AbstractController
 
         return $this->render('steps/index.html.twig', [
             'controller_name' => 'StepsController',
-            'title' => 'Steps',
-            'head' => 'Userarea hallo: '.$this->requestStack->getSession()->get('username'),
+            'title' => $this->translator->trans('common.steps'),
+            'head' => $this->translator->trans('admin.userarea_hello', ['%username%' => $this->requestStack->getSession()->get('username')]),
             'steps' => $steps,
             'questionnaire' => $questionnaire
         ]);

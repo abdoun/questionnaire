@@ -1,95 +1,238 @@
 {% extends "base.html.twig" %}
 {% block body %}
   <section class="my-5" aria-labelledby="privacy-title">
-    <h1 id="privacy-title">Privacy notice</h1>
-    <div class="alert alert-warning" role="note">
-      <strong>Project status:</strong>
-      This is currently a local demo / exercise project, not a professional or
-      production service. It is intended for demonstration only, so please do
-      not enter any real or personal data. This notice is not legal advice.
-      Before making the application publicly available, the operator must
-      review and complete the contact, hosting, and legal-basis information
-      below.
+    <div class="alert alert-info" role="note">
+      {{ 'privacy.language_notice'|trans }}
     </div>
+    <div lang="en" dir="ltr">
+    <h1 id="privacy-title">Privacy policy</h1>
+    <p class="text-muted"><small>Last updated: 20 December 2026</small></p>
 
-    <h2>Data controller</h2>
-    <p>
-      The project is operated by Abdullah Alaswad. A postal address and a
-      contact address for privacy requests have not yet been provided and must
-      be added before public deployment.
+    <p class="lead">
+      This policy explains how personal data is processed when you use
+      Questionnaire (the “service”). Questionnaire is a non-commercial project.
     </p>
 
-    <h2>Personal data processed</h2>
-    <p>Depending on how the application is used, it may process:</p>
+    <h2>1. Data controller</h2>
+    <p>
+      Abdullah Alaswad<br>
+      Kammerstr. 104<br>
+      47057 Duisburg<br>
+      Germany
+    </p>
+    <p>
+      Email: <a href="mailto:info@abdullah-alaswad.link">info@abdullah-alaswad.link</a><br>
+      Further contact details: <a href="https://abdullah-alaswad.link/impressum" rel="noopener">Imprint</a>
+    </p>
+
+    <h2>2. Purposes of the processing</h2>
+    <p>We process personal data to:</p>
     <ul>
-      <li>account details, including usernames, email addresses, and password data;</li>
+      <li>create and manage accounts and sign users in;</li>
+      <li>let users create, publish and manage questionnaires;</li>
+      <li>let participants open questionnaires and submit answers;</li>
+      <li>show submitted answers to the creator of the relevant questionnaire;</li>
+      <li>secure the service, prevent abuse and diagnose technical errors; and</li>
+      <li>remember optional settings that you consent to.</li>
+    </ul>
+
+    <h2>3. What data we process</h2>
+    <p>We collect this data directly from you when you use the service.</p>
+
+    <h3>Account data</h3>
+    <p>
+      When you create an account, we process your username, email address,
+      password, account status and role. Passwords are not stored in plain
+      text. They are stored as salted one-way hashes generated with PHP's
+      <code>PASSWORD_DEFAULT</code> algorithm, which is bcrypt on the current
+      server configuration. Legacy hashes from earlier versions are replaced
+      with bcrypt after the next successful login.
+    </p>
+
+    <h3>Questionnaire and response data</h3>
+    <p>
+      We store questionnaires, questions, answer options, steps and the answers
+      you submit. If a questionnaire asks for your name, email address or other
+      information, that content is stored with your answer and shown to the
+      creator of that questionnaire.
+    </p>
+
+    <h3>Technical data</h3>
+    <p>
+      We process the session data needed to keep you signed in, the state of
+      your cookie choice, an optional preference to hide the privacy notice,
+      and server log data (such as IP address, date and time of access,
+      requested URL, browser/user agent and HTTP status code).
+    </p>
+
+    <h2>4. Legal bases</h2>
+    <ul>
       <li>
-        participant names, email addresses, and answers submitted to
-        questionnaires;
+        <strong>Art. 6(1)(b) GDPR</strong> – processing is necessary to provide
+        the service you requested, including your account, participation in
+        questionnaires and submitted answers.
       </li>
       <li>
-        session data needed to maintain sign-in state and manage participation.
+        <strong>Art. 6(1)(f) GDPR</strong> – processing is necessary for our
+        legitimate interests in operating a secure and reliable service,
+        preventing abuse and troubleshooting. Server logs and security measures
+        are based on this.
+      </li>
+      <li>
+        <strong>Art. 6(1)(a) GDPR</strong> – processing of optional preferences
+        (such as hiding the privacy notice) is based on your consent. You may
+        withdraw consent at any time with effect for the future.
+      </li>
+      <li>
+        <strong>Art. 6(1)(c) GDPR</strong> – where we must retain data to comply
+        with legal obligations.
       </li>
     </ul>
     <p>
-      <strong>Password storage:</strong> The application currently stores
-      passwords as MD5 hashes rather than in plaintext. MD5 is not suitable
-      for password storage by modern security standards; this is a known
-      security limitation and the application should not be used for real
-      accounts or sensitive information.
+      For storing information on your device, we rely on § 25 TDDDG. Strictly
+      necessary storage is used under § 25(2) TDDDG. Other storage is used only
+      with your consent under § 25(1) TDDDG.
     </p>
 
-    <h2>Why data is processed</h2>
+    <h2>5. Cookies and browser storage</h2>
+    <ul>
+      <li>
+        <strong>Session cookie (strictly necessary).</strong> Keeps you signed
+        in, stores your interface language for the session and carries form and
+        security data between requests. Legal basis: § 25(2) TDDDG and
+        Art. 6(1)(b) GDPR. It is deleted when the session ends or expires.
+      </li>
+      <li>
+        <strong>Consent state in <code>localStorage</code>
+        (<code>questionnaire_consent</code>).</strong> Remembers whether you
+        accepted or declined optional storage so we do not ask again. It is
+        stored to document and respect your choice.
+      </li>
+      <li>
+        <strong>Optional notice cookie
+        (<code>questionnaire_notice_dismissed</code>).</strong> Set for up to
+        seven days only if you accept optional storage and close the privacy
+        notice. It keeps the notice hidden. Legal basis: § 25(1) TDDDG and
+        Art. 6(1)(a) GDPR.
+      </li>
+      <li>
+        <strong>Optional language cookie
+        (<code>questionnaire_locale</code>).</strong> Set for up to one year
+        only if you accept optional storage, so that your chosen interface
+        language is remembered on your next visit. Without consent, the
+        language is kept only in your session. Legal basis: § 25(1) TDDDG and
+        Art. 6(1)(a) GDPR.
+      </li>
+    </ul>
     <p>
-      Data is used to manage accounts and questionnaires, enable participation,
-      and associate submitted answers with the relevant questionnaire.
-      Questionnaire creators can view responses submitted to their
-      questionnaires.
+      We do not use advertising, analytics or cross-site tracking services.
+      Your interface language is stored in your session and, only with your
+      consent, in the optional language cookie described above.
+    </p>
+    <p>
+      You can change or withdraw your choice at any time via “Cookie settings”
+      in the footer. You can also delete stored data through your browser
+      settings. Declining optional storage does not affect your ability to use
+      the service.
     </p>
 
-    <h2>Sessions and cookies</h2>
+    <h2>6. Recipients and hosting</h2>
     <p>
-      The application uses technically necessary session cookies to maintain
-      sign-in state and participation across requests. These cookies are not
-      used for cross-site advertising or tracking.
+      The service is hosted on server infrastructure operated for the
+      controller. Processing takes place in Germany. No transfer to third
+      countries is intended. If a service provider is used, it processes data
+      on our behalf under Art. 28 GDPR and, where data is processed outside the
+      EEA, only on the basis of an adequacy decision or appropriate safeguards
+      under Art. 45 or 46 GDPR.
+    </p>
+    <p>
+      Creators of a questionnaire can see the answers submitted to that
+      questionnaire within the application. If you respond to someone else's
+      questionnaire, that creator may be a separate controller for the content
+      of your response; please contact them for requests concerning that data.
+    </p>
+    <p>We do not sell personal data and do not share it for advertising.</p>
+
+    <h2>7. Retention</h2>
+    <p>
+      We keep personal data only as long as necessary for the purposes above or
+      as required by law:
+    </p>
+    <ul>
+      <li>Account data is kept until the account is deleted.</li>
+      <li>
+        Questionnaires and responses are kept until the questionnaire or the
+        relevant account is deleted, unless a shorter period applies.
+      </li>
+      <li>Session data is deleted when the session ends or expires.</li>
+      <li>
+        Your consent state stays until you withdraw it or clear your browser
+        storage; the optional notice cookie expires after seven days.
+      </li>
+      <li>
+        Server logs are kept for a short period for security and
+        troubleshooting and are then deleted.
+      </li>
+    </ul>
+    <p>
+      When data is no longer needed, it is deleted or anonymized. Statutory
+      retention obligations remain unaffected.
     </p>
 
-    <h2>Hosting and recipients</h2>
+    <h2>8. Your rights</h2>
+    <p>Under the GDPR you have the right to:</p>
+    <ul>
+      <li>access your data (Art. 15);</li>
+      <li>rectification of inaccurate data (Art. 16);</li>
+      <li>erasure (Art. 17);</li>
+      <li>restriction of processing (Art. 18);</li>
+      <li>data portability (Art. 20);</li>
+      <li>object to processing based on legitimate interests (Art. 21); and</li>
+      <li>withdraw consent at any time (Art. 7(3)).</li>
+    </ul>
     <p>
-      Any future server hosting is intended to be in Germany. The hosting
-      provider and its privacy information have not yet been specified. In
-      local use, data is stored in the database configured for that
-      installation.
+      To exercise these rights, contact
+      <a href="mailto:info@abdullah-alaswad.link">info@abdullah-alaswad.link</a>.
     </p>
     <p>
-      The application does not currently integrate with external APIs or
-      analytics or tracking services, and it does not load its scripts or
-      stylesheets from third-party CDNs. Frontend assets such as Bootstrap,
-      jQuery, and Font Awesome are served from this installation. Questionnaire
-      responses are available to the creators of the relevant questionnaires
-      within the application.
+      You also have the right to lodge a complaint with a supervisory authority
+      (Art. 77 GDPR). The authority responsible for us is:
+    </p>
+    <p>
+      Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br>
+      Postfach 20 04 44<br>
+      40102 Düsseldorf<br>
+      Germany<br>
+      Phone: +49 211 38424-0<br>
+      Email: <a href="mailto:poststelle@ldi.nrw.de">poststelle@ldi.nrw.de</a><br>
+      <a href="https://www.ldi.nrw.de" rel="noopener">https://www.ldi.nrw.de</a>
     </p>
 
-    <h2>Data retention</h2>
+    <h2>9. No automated decision-making</h2>
     <p>
-      The application does not currently enforce an automatic deletion
-      schedule. Account, participation, and response data may remain in the
-      database until deleted manually or the database is reset. A retention
-      and deletion policy must be established before public deployment.
+      We do not use automated decision-making, including profiling, that
+      produces legal effects or similarly significantly affects you
+      (Art. 22 GDPR).
     </p>
 
-    <h2>Legal basis and your rights</h2>
+    <h2>10. Security</h2>
     <p>
-      The appropriate legal basis depends on how the application is operated
-      publicly. The controller must determine and document it before
-      production use.
+      We use appropriate technical and organizational measures to protect
+      personal data, including transport encryption (HTTPS), hashed passwords,
+      access controls and regular software updates.
     </p>
+
+    <h2>11. Children</h2>
     <p>
-      Subject to applicable data-protection law, individuals may have the
-      right to request access to, correction or deletion of their data, or
-      restriction of its processing, and to lodge a complaint with a
-      supervisory authority. A valid contact address for the controller must
-      be provided before public deployment so requests can be handled.
+      The service is not directed at children and is not intended for use by
+      children under 16 years of age.
     </p>
+
+    <h2>12. Changes to this policy</h2>
+    <p>
+      We may update this policy when the processing or legal requirements
+      change. The current version is always available on this page.
+    </p>
+    </div>
   </section>
 {% endblock %}

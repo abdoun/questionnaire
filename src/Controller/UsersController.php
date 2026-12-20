@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route("/users")]
 class UsersController extends AbstractController
@@ -22,6 +23,7 @@ class UsersController extends AbstractController
         private RequestStack $requestStack,
         private ManagerRegistry $doctrine,
         private UserDeletionService $userDeletion,
+        private TranslatorInterface $translator,
     ) {
     }
 
@@ -38,8 +40,8 @@ class UsersController extends AbstractController
         return $this->render('users/index.html.twig', [
             'users' => $isAdmin ? $usersRepository->findAll() : [$currentUser],
             'isAdmin' => $isAdmin,
-            'title'=>'Userarea',
-            'head' => 'Userarea hallo: '.$currentUser->getUsername()
+            'title'=>$this->translator->trans('admin.userarea'),
+            'head' => $this->translator->trans('admin.userarea_hello', ['%username%' => $currentUser->getUsername()])
         ]);
     }
     #[Route("/dashboard", name: "users_dashboard", methods: ["GET"])]
@@ -49,8 +51,8 @@ class UsersController extends AbstractController
             return $this->redirectToRoute('users_login');
         } 
         return $this->render('users/dashboard.html.twig', [
-            'title'=>'Userarea',
-            'head' => 'Userarea hallo: '.$this->requestStack->getSession()->get('username')
+            'title'=>$this->translator->trans('admin.userarea'),
+            'head' => $this->translator->trans('admin.userarea_hello', ['%username%' => $this->requestStack->getSession()->get('username')])
         ]);
     }
 
@@ -81,8 +83,8 @@ class UsersController extends AbstractController
         return $this->render('users/new.html.twig', [
             'user' => $user,
             'form' => $form->createView(),
-            'title'=>'New',
-            'head' => 'Add a user',
+            'title'=>$this->translator->trans('users.new_title'),
+            'head' => $this->translator->trans('users.new_heading'),
         ]);
     }
     #[Route("/login", name: "users_login", methods: ["GET"])]
@@ -92,8 +94,8 @@ class UsersController extends AbstractController
             return $this->redirectToRoute('users_dashboard');
         }
         return $this->render('users/login.html.twig', [
-            'title'=>'Login',
-            'head' => 'Login',
+            'title'=>$this->translator->trans('nav.login'),
+            'head' => $this->translator->trans('nav.login'),
             'msg'=>''
         ]);
     }
@@ -116,23 +118,23 @@ class UsersController extends AbstractController
             $sessionCaptcha = (string) $this->requestStack->getSession()->get('new_string');
 
             if ($sessionCaptcha === '' || $captcha !== $sessionCaptcha) {
-                $msg = 'Code is wrong';
+                $msg = $this->translator->trans('auth.signup.msg.captcha');
             } elseif (!$form->isValid()) {
                 foreach ($form->getErrors(true, true) as $error) {
                     $formErrors[] = $error->getMessage();
                 }
 
                 if ($formErrors === []) {
-                    $msg = 'Please correct the highlighted fields and try again.';
+                    $msg = $this->translator->trans('auth.signup.msg.invalid_form');
                 }
             } else {
                 $username = trim((string) $user->getUsername());
                 $email = trim((string) $user->getEmail());
 
                 if ($userRepo->findOneBy(['username' => $username])) {
-                    $msg = 'This username is already taken';
+                    $msg = $this->translator->trans('auth.signup.msg.username_taken');
                 } elseif ($userRepo->findOneBy(['email' => $email])) {
-                    $msg = 'This email address is already registered';
+                    $msg = $this->translator->trans('auth.signup.msg.email_taken');
                 } else {
                     $user->setUsername($username);
                     $user->setEmail($email);
@@ -154,8 +156,8 @@ class UsersController extends AbstractController
 
         return $this->render('users/signup.html.twig', [
             'form' => $form->createView(),
-            'title' => 'Sign up',
-            'head' => 'Create an account',
+            'title' => $this->translator->trans('auth.signup.title'),
+            'head' => $this->translator->trans('auth.signup.head'),
             'msg' => $msg,
             'formErrors' => $formErrors,
         ]);
@@ -175,25 +177,31 @@ class UsersController extends AbstractController
         }
 
         if($request->get('username') == '' || $request->get('password') == '') {
-            $msg='Username or Password is empty';
+            $msg=$this->translator->trans('auth.login.msg.empty');
             
         } elseif($this->requestStack->getSession()->get('new_string') != $request->get('code_capthca')) {
-            $msg = 'Code is wrong';
+            $msg = $this->translator->trans('auth.login.msg.captcha');
         } else {
             $user = $userRepo->findOneBy([
                 'username' => $request->get('username'),
                 'active' => 1
             ]);
             $password = (string) $request->get('password');
-            $passwordValid = $user !== null && (
-                password_verify($password, (string) $user->getPassword())
-                || hash_equals((string) $user->getPassword(), md5($password))
-            );
+            $passwordValid = false;
+            if ($user !== null) {
+                $storedPassword = (string) $user->getPassword();
+                // Legacy MD5 hashes are accepted once so they can be upgraded
+                // to PASSWORD_DEFAULT after a successful login. Remove this
+                // fallback once no MD5 hashes remain in the database.
+                $isLegacyMd5 = preg_match('/^[a-f0-9]{32}$/i', $storedPassword) === 1;
+                $passwordValid = password_verify($password, $storedPassword)
+                    || ($isLegacyMd5 && hash_equals($storedPassword, md5($password)));
+            }
 
             if (!$passwordValid) {
-                $msg = 'Sorry, there is no user with this username and password';
+                $msg = $this->translator->trans('auth.login.msg.invalid');
             } else {
-                $msg = 'thanks';
+                $msg = $this->translator->trans('auth.login.msg.success');
                 if (password_needs_rehash((string) $user->getPassword(), PASSWORD_DEFAULT)) {
                     $user->setPassword(password_hash($password, PASSWORD_DEFAULT));
                     $this->doctrine->getManager()->flush();
@@ -205,8 +213,8 @@ class UsersController extends AbstractController
         }
 
         return $this->render('users/login.html.twig', [
-            'title'=>'Login',
-            'head' => 'Login',
+            'title'=>$this->translator->trans('nav.login'),
+            'head' => $this->translator->trans('nav.login'),
             'msg'=> $msg
         ]);
     }
@@ -214,8 +222,7 @@ class UsersController extends AbstractController
 #[Route("/imccaptcha/{rand}", name: "imccaptcha")]
     public function imgcaptcha(int $rand=1): Response
 	{
-        $string = md5(random_int(0, 999999));
-        $captcha = strtoupper(substr($string, 17, 4));
+        $captcha = strtoupper(substr(bin2hex(random_bytes(8)), 0, 4));
         $this->requestStack->getSession()->set("new_string", $captcha);
         $image = imagecreatetruecolor(160, 80);
         $white = imagecolorallocate($image, 255, 255, 255);
@@ -258,8 +265,8 @@ class UsersController extends AbstractController
             'user' => $user,
             'isAdmin' => $this->isAdmin($currentUser),
             'canDelete' => $this->canDeleteUser($currentUser, $user),
-            'title'=>'Login',
-            'head' => 'Login',
+            'title'=>$this->translator->trans('users.show_title'),
+            'head' => $this->translator->trans('users.show_heading'),
         ]);
     }
     
@@ -301,8 +308,8 @@ class UsersController extends AbstractController
             'form' => $form->createView(),
             'isAdmin' => $isAdmin,
             'canDelete' => $this->canDeleteUser($currentUser, $user),
-            'title'=>'Edit',
-            'head' => 'Edit user',
+            'title'=>$this->translator->trans('users.edit_title'),
+            'head' => $this->translator->trans('users.edit_heading'),
         ]);
     }
 

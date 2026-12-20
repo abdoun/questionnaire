@@ -10,13 +10,17 @@ use App\Entity\Users;
 use App\Entity\Questionnaires;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route("/questionnaires")]
 class QuestionnairesController extends AbstractController
 {
 
-    public function __construct(private RequestStack $requestStack, private ManagerRegistry $doctrine)
-    {
+    public function __construct(
+        private RequestStack $requestStack,
+        private ManagerRegistry $doctrine,
+        private TranslatorInterface $translator,
+    ) {
     }
     #[Route("/", name: "questionnaires")]
     public function index(): Response
@@ -29,8 +33,8 @@ class QuestionnairesController extends AbstractController
         
         return $this->render('questionnaires/index.html.twig', [
             'controller_name' => 'QuestionnairesController',
-            'title' => 'Questionnaires',
-            'head' => 'Userarea hallo: '.$this->requestStack->getSession()->get('username'),
+            'title' => $this->translator->trans('questionnaire.heading'),
+            'head' => $this->translator->trans('admin.userarea_hello', ['%username%' => $this->requestStack->getSession()->get('username')]),
             'questionnaires'=>$questionnaires
         ]);
     }
@@ -43,7 +47,7 @@ class QuestionnairesController extends AbstractController
         $questionnaires = $repository->findBy(['active'=>1]);
         
         return $this->render('questionnaires/browse.html.twig', [
-            'title' => 'Browse all active Questionnaires',
+            'title' => $this->translator->trans('questionnaire.browse_title'),
             'questionnaires'=>$questionnaires
         ]);
     }
@@ -80,16 +84,16 @@ class QuestionnairesController extends AbstractController
         
         $questionnaire = new Questionnaires();
         if($request->get('name')=='' || $request->get('publish_date')=='') {
-            $msg = 'Sorry, you have not filled the required fields!';
+            $msg = $this->translator->trans('msg.required_fields');
             $msg_class = 'danger';
         } else {
             
             $entityManager = $this->doctrine->getManager();
-            $msg = 'the Questionnaire have been just added';
+            $msg = $this->translator->trans('msg.questionnaire.added');
 
             if($request->get('id')!='') {
                 $questionnaire = $entityManager->getRepository(Questionnaires::class)->find($request->get('id'));
-                $msg = 'the Questionnaire have been just updated';
+                $msg = $this->translator->trans('msg.questionnaire.updated');
             }
 
             $questionnaire->setName($request->get('name'));

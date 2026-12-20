@@ -12,12 +12,16 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use App\Entity\Questionnaires;
 use App\Entity\Steps;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route("/attenders")]
 class AttendersController extends AbstractController
 {
-    public function __construct(private RequestStack $requestStack, private ManagerRegistry $doctrine)
-    {
+    public function __construct(
+        private RequestStack $requestStack,
+        private ManagerRegistry $doctrine,
+        private TranslatorInterface $translator,
+    ) {
     }
     #[Route("/", name: "attenders")]
     public function index()
@@ -39,16 +43,17 @@ class AttendersController extends AbstractController
                 $steps[$key]=$value;
             }            
         }
+        $title = $this->translator->trans('attender.start_title', ['%name%' => $questionnaire->getName()]);
         if($msg !='') {
             return $this->render('attenders/attendForm.html.twig', [
-                'title' => 'start participating the questionnaire:'.$questionnaire->getName(),
+                'title' => $title,
                 'questionnaire'=>$questionnaire,
                 'steps' => $steps,
                 'msg' => $msg
             ]);
         }
         return $this->render('attenders/start.html.twig', [
-            'title' => 'start participating the questionnaire:'.$questionnaire->getName(),
+            'title' => $title,
             'questionnaire'=>$questionnaire,
             'steps' => $steps,
             'msg' => $msg
@@ -59,10 +64,10 @@ class AttendersController extends AbstractController
     public function next(Request $request,Steps $step): Response
     {
         if($request->get('nname') !== null && $request->get('nname') == '') {
-            return $this->start($step->getQuestionnaire(), 'Sorry, you have not filled the Name field');
+            return $this->start($step->getQuestionnaire(), $this->translator->trans('attender.msg.name_required'));
         }
         if($request->get('email') !== null && $request->get('email') == '') {
-            return $this->start($step->getQuestionnaire(), 'Sorry, you have not filled the Email field');
+            return $this->start($step->getQuestionnaire(), $this->translator->trans('attender.msg.email_required'));
         }
         $entityManager = $this->doctrine->getManager();
         $attender = new Attenders();
@@ -92,7 +97,7 @@ class AttendersController extends AbstractController
         }
         foreach($questions as $question) {
             if($request->get($question->getId()) =='' && $request->get($question->getId()) !== null){
-                $msg = 'Sorry, you have not filled all required fields';
+                $msg = $this->translator->trans('attender.msg.required');
                 return $this->render('attenders/next.html.twig', [
                     'step' => $step,
                     'msg' => $msg
@@ -108,7 +113,7 @@ class AttendersController extends AbstractController
                 $answer->setAttender($attender);
                 $entityManager->persist($answer);
                 $entityManager->flush();
-                $msg = 'Next Step';
+                $msg = $this->translator->trans('attender.msg.next');
                 $msg_class = 'success';
             }
         }
@@ -131,7 +136,7 @@ class AttendersController extends AbstractController
         }
         if($step === null) {
             $this->requestStack->getSession()->remove('attender_id');
-            return new Response('Thanks, End of questionnaire');
+            return new Response($this->translator->trans('attender.finished'));
         }
         
         return $this->render('attenders/next.html.twig', [

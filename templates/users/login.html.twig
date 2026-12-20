@@ -3,15 +3,15 @@
 
 <div class="card w-75" style="margin: 30px;">
   <div class="card-header">
-    {{head}}
+    {{ head }}
   </div>
 <div class="card-body">
 {% if msg %}
 <div class="row">
 	<div class="col-sm-12">
 	<br />
-	<div class="{%if msg=='thanks' %} alert alert-success {% else %} alert alert-danger {%endif%}"  role="alert">{{ msg }} 
-		<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+	<div class="alert alert-{{ msg_class|default('danger') }}"  role="alert">{{ msg }} 
+		<button type="button" class="close" data-dismiss="alert" aria-label="{{ 'common.close'|trans }}">
 			<span aria-hidden="true">&times;</span>
 		</button></div>
 	</div>
@@ -19,33 +19,33 @@
 {% endif %}
     <form class="form-horizontal" id="login" method="post" action="{{path('users_signin')}}">
       <div class="form-group row">
-        <label for="username" class="col-sm-3 control-label">Username:</label>
+        <label for="username" class="col-sm-3 control-label">{{ 'common.username'|trans }}:</label>
         <div class="col-sm-9 col-md-6">
-          <input type="text" class="form-control" id="username" name="username" placeholder="Username">
+          <input type="text" class="form-control" id="username" name="username" placeholder="{{ 'common.username'|trans }}">
         </div>
       </div>
       <div class="form-group row">
-        <label for="password" class="col-sm-3 control-label">Password:</label>
+        <label for="password" class="col-sm-3 control-label">{{ 'common.password'|trans }}:</label>
     	<div class="col-sm-9 col-md-6">
-    		<input type="password" class="form-control" id="password" name="password" placeholder="Password">
+    		<input type="password" class="form-control" id="password" name="password" placeholder="{{ 'common.password'|trans }}">
     	</div>
       </div>
       <div class="form-group row ">
-        <label for="code_capthca" class="col-sm-3 control-label">Code:</label>
+        <label for="code_capthca" class="col-sm-3 control-label">{{ 'common.code'|trans }}:</label>
         <div class="col-xs-10 col-sm-3">
-          <input type="text" class="form-control" id="code_capthca" name="code_capthca" placeholder="Code" onkeyup="this.value=this.value.toUpperCase();this.value=trim(this.value);">
+          <input type="text" class="form-control" id="code_capthca" name="code_capthca" placeholder="{{ 'common.code'|trans }}" onkeyup="this.value=this.value.toUpperCase();this.value=trim(this.value);">
         </div>
     	<div class="col-xs-4 col-md-3">
-          <img type="text" class="img-thumbnail" src="{{path('imccaptcha')}}" width="80" height="40" id="captcha_img">
-    	  <button type="button" class="btn btn-default" aria-label="Left Align" onclick="document.getElementById('captcha_img').src = '{{path('imccaptcha')}}/' + Math.random();return false;">
+          <img type="text" class="img-thumbnail" src="{{path('imccaptcha')}}" width="80" height="40" id="captcha_img" alt="{{ 'common.security_code'|trans }}">
+    	  <button type="button" class="btn btn-default" aria-label="{{ 'common.refresh_code'|trans }}" onclick="document.getElementById('captcha_img').src = '{{path('imccaptcha')}}/' + Math.random();return false;">
     		<span class="fa fa-refresh" aria-hidden="true"></span>
     	  </button>
         </div>
       </div>
       <div class="form-group">
         <div class="col-sm-offset-3 col-sm-6">
-          <button type="submit" class="btn btn-primary">Login</button>
-          <a class="ml-2" href="{{ path('users_signup') }}">Create an account</a>
+          <button type="submit" class="btn btn-primary">{{ 'nav.login'|trans }}</button>
+          <a class="ml-2" href="{{ path('users_signup') }}">{{ 'auth.login.create_account'|trans }}</a>
         </div>
       </div>
       

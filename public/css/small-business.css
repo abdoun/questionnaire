@@ -6,3 +6,58 @@
 body {
   padding-top: 56px;
 }
+
+/* Minimal right-to-left adjustments (Bootstrap 4 has no RTL build). */
+[dir="rtl"] body {
+  text-align: right;
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+}
+
+[dir="rtl"] .navbar-nav {
+  padding-right: 0;
+}
+
+[dir="rtl"] .ml-auto {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+[dir="rtl"] .mr-auto {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+[dir="rtl"] .ml-2 {
+  margin-left: 0 !important;
+  margin-right: 0.5rem !important;
+}
+
+[dir="rtl"] .pr-md-4 {
+  padding-right: 0 !important;
+  padding-left: 1.5rem !important;
+}
+
+[dir="rtl"] .dropdown-menu-right {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .close {
+  float: left;
+}
+
+[dir="rtl"] .alert-dismissible .close {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .pl-0 {
+  padding-left: initial !important;
+  padding-right: 0 !important;
+}
+
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  text-align: right;
+}

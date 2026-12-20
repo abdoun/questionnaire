@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Users{% endblock %}
+{% block title %}{{ 'users.new_title'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Create new Users</h1>
+    <h1>{{ 'users.new_heading'|trans }}</h1>
 
     {{ include('users/_form.html.twig') }}
 
-    <a href="{{ path('users_index') }}">back to list</a>
+    <a href="{{ path('users_index') }}">{{ 'common.back_to_list'|trans }}</a>
 {% endblock %}
