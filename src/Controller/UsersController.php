@@ -187,16 +187,7 @@ class UsersController extends AbstractController
                 'active' => 1
             ]);
             $password = (string) $request->get('password');
-            $passwordValid = false;
-            if ($user !== null) {
-                $storedPassword = (string) $user->getPassword();
-                // Legacy MD5 hashes are accepted once so they can be upgraded
-                // to PASSWORD_DEFAULT after a successful login. Remove this
-                // fallback once no MD5 hashes remain in the database.
-                $isLegacyMd5 = preg_match('/^[a-f0-9]{32}$/i', $storedPassword) === 1;
-                $passwordValid = password_verify($password, $storedPassword)
-                    || ($isLegacyMd5 && hash_equals($storedPassword, md5($password)));
-            }
+            $passwordValid = $user !== null && $this->isPasswordValid($user, $password);
 
             if (!$passwordValid) {
                 $msg = $this->translator->trans('auth.login.msg.invalid');
@@ -252,6 +243,39 @@ class UsersController extends AbstractController
 	}
     
 
+    #[Route("/delete-account", name: "users_delete_account", methods: ["GET", "POST"])]
+    public function deleteAccount(Request $request, UsersRepository $usersRepository): Response
+    {
+        $currentUser = $this->getCurrentUser($usersRepository);
+        if ($currentUser === null) {
+            return $this->redirectToRoute('users_login');
+        }
+
+        $error = '';
+        if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('delete-account', (string) $request->request->get('_token'))) {
+                throw $this->createAccessDeniedException();
+            }
+
+            $password = (string) $request->request->get('password');
+            if (!$this->isPasswordValid($currentUser, $password)) {
+                $error = $this->translator->trans('users.delete_account_wrong_password');
+            } else {
+                $this->userDeletion->delete($currentUser);
+                $request->getSession()->invalidate();
+
+                return $this->redirectToRoute('homepage');
+            }
+        }
+
+        return $this->render('users/delete_account.html.twig', [
+            'user' => $currentUser,
+            'error' => $error,
+            'title' => $this->translator->trans('users.delete_account_title'),
+            'head' => $this->translator->trans('users.delete_account_title'),
+        ]);
+    }
+
     #[Route("/{id}", name: "users_show", methods: ["GET"])]
     public function show(Users $user, UsersRepository $usersRepository): Response
     {
@@ -264,6 +288,7 @@ class UsersController extends AbstractController
         return $this->render('users/show.html.twig', [
             'user' => $user,
             'isAdmin' => $this->isAdmin($currentUser),
+            'isSelf' => $currentUser->getId() === $user->getId(),
             'canDelete' => $this->canDeleteUser($currentUser, $user),
             'title'=>$this->translator->trans('users.show_title'),
             'head' => $this->translator->trans('users.show_heading'),
@@ -347,6 +372,18 @@ class UsersController extends AbstractController
         }
 
         return $user;
+    }
+
+    private function isPasswordValid(Users $user, string $password): bool
+    {
+        $storedPassword = (string) $user->getPassword();
+        // Legacy MD5 hashes are accepted once so they can be upgraded to
+        // PASSWORD_DEFAULT after a successful login. Remove this fallback once
+        // no MD5 hashes remain in the database.
+        $isLegacyMd5 = preg_match('/^[a-f0-9]{32}$/i', $storedPassword) === 1;
+
+        return password_verify($password, $storedPassword)
+            || ($isLegacyMd5 && hash_equals($storedPassword, md5($password)));
     }
 
     private function isAdmin(Users $user): bool

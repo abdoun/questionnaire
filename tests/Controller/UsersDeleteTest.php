@@ -110,12 +110,70 @@ class UsersDeleteTest extends KernelTestCase
         self::assertNull($this->entityManager->find(Users::class, $targetId));
         foreach ($related as $entity) {
             if ($entity instanceof Attenders) {
-                // Participants are shared data and must survive the deletion.
-                self::assertNotNull($this->entityManager->find(Attenders::class, $entity->getId()));
+                // The participant record is left without answers and is
+                // therefore removed as well.
+                self::assertNull($this->entityManager->find(Attenders::class, $entity->getId()));
                 continue;
             }
             self::assertNull($this->entityManager->find(\get_class($entity), $entity->getId()));
         }
+    }
+
+    public function testUserCanDeleteOwnAccountWithPassword(): void
+    {
+        $userId = $this->target->getId();
+        $request = $this->createRequest($this->target->getUsername(), 'POST', '/users/delete-account', [
+            'password' => 'test-password',
+        ]);
+        $request->request->set('_token', $this->tokenFor($request, 'delete-account'));
+
+        $response = self::$kernel->handle($request);
+
+        self::assertSame(302, $response->getStatusCode());
+        self::assertSame('/', $response->headers->get('Location'));
+        $this->entityManager->clear();
+        self::assertNull($this->entityManager->find(Users::class, $userId));
+    }
+
+    public function testUserCannotDeleteOwnAccountWithWrongPassword(): void
+    {
+        $userId = $this->target->getId();
+        $request = $this->createRequest($this->target->getUsername(), 'POST', '/users/delete-account', [
+            'password' => 'wrong-password',
+        ]);
+        $request->request->set('_token', $this->tokenFor($request, 'delete-account'));
+
+        $response = self::$kernel->handle($request);
+
+        self::assertSame(200, $response->getStatusCode());
+        $this->entityManager->clear();
+        self::assertNotNull($this->entityManager->find(Users::class, $userId));
+    }
+
+    public function testUserCannotDeleteOwnAccountWithInvalidCsrfToken(): void
+    {
+        $userId = $this->target->getId();
+        $request = $this->createRequest($this->target->getUsername(), 'POST', '/users/delete-account', [
+            'password' => 'test-password',
+            '_token' => 'invalid-token',
+        ]);
+
+        $response = self::$kernel->handle($request);
+
+        self::assertContains($response->getStatusCode(), [401, 403]);
+        $this->entityManager->clear();
+        self::assertNotNull($this->entityManager->find(Users::class, $userId));
+    }
+
+    public function testDeleteAccountPageRedirectsGuestsToLogin(): void
+    {
+        $request = Request::create('/users/delete-account');
+        $request->setSession(new Session(new MockArraySessionStorage()));
+
+        $response = self::$kernel->handle($request);
+
+        self::assertSame(302, $response->getStatusCode());
+        self::assertStringEndsWith('/users/login', (string) $response->headers->get('Location'));
     }
 
     public function testDeleteWithoutValidCsrfTokenKeepsUser(): void

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>{{ 'users.delete_account_title'|trans }}</h1>
+
+    <div class="alert alert-danger" role="alert">
+        {{ 'users.delete_account_warning'|trans }}
+    </div>
+
+    <p>{{ 'users.delete_account_info'|trans }}</p>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ path('users_delete_account') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete-account') }}">
+        <div class="form-group">
+            <label for="password">{{ 'users.delete_account_password'|trans }}</label>
+            <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-danger">{{ 'users.delete_account_submit'|trans }}</button>
+        <a href="{{ path('users_show', {'id': user.id}) }}" class="btn btn-secondary">{{ 'common.cancel'|trans }}</a>
+    </form>
+{% endblock %}
