@@ -174,7 +174,7 @@ attender.msg.next: "Sonraki adım"
 attender.msg.required: "Lütfen tüm zorunlu alanları doldurun"
 
 privacy.title: "Gizlilik politikası"
-privacy.language_notice: "Bu gizlilik politikası şu anda yalnızca İngilizce olarak mevcuttur. İngilizce sürüm geçerlidir."
+privacy.language_notice: "Bu çeviri bilgilendirme amaçlıdır. Şüphe halinde İngilizce sürüm geçerlidir."
 
 placeholder.hello: "Merhaba %name%"
 placeholder.from: "Bu dostça mesaj şuradan geliyor:"

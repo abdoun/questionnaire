@@ -174,7 +174,7 @@ attender.msg.next: "الخطوة التالية"
 attender.msg.required: "الرجاء تعبئة جميع الحقول المطلوبة"
 
 privacy.title: "سياسة الخصوصية"
-privacy.language_notice: "سياسة الخصوصية متاحة حالياً باللغة الإنجليزية فقط. النسخة الإنجليزية هي المرجع."
+privacy.language_notice: "هذه الترجمة لأغراض المعلومات. عند الشك، النسخة الإنجليزية هي المرجع."
 
 placeholder.hello: "مرحباً %name%"
 placeholder.from: "هذه الرسالة الودية تأتي من:"

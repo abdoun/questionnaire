@@ -174,7 +174,7 @@ attender.msg.next: "Next step"
 attender.msg.required: "Sorry, you have not filled all required fields"
 
 privacy.title: "Privacy policy"
-privacy.language_notice: "This privacy policy is currently available in English only. The English version is the authoritative version."
+privacy.language_notice: "The English version is the authoritative version."
 
 placeholder.hello: "Hello %name%"
 placeholder.from: "This friendly message is coming from:"

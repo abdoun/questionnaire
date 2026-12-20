@@ -1,0 +1,234 @@
+<section class="my-5" aria-labelledby="privacy-title" lang="tr">
+  <div class="alert alert-info" role="note">
+    {{ 'privacy.language_notice'|trans }}
+  </div>
+  <h1 id="privacy-title">Gizlilik politikası</h1>
+  <p class="text-muted"><small>Son güncelleme: 20 Aralık 2026</small></p>
+
+  <p class="lead">
+    Bu politika, Questionnaire („hizmet“) kullanırken kişisel verilerin nasıl
+    işlendiğini açıklar. Questionnaire ticari olmayan bir projedir.
+  </p>
+
+  <h2>1. Veri sorumlusu</h2>
+  <p>
+    Abdullah Alaswad<br>
+    Kammerstr. 104<br>
+    47057 Duisburg<br>
+    Almanya
+  </p>
+  <p>
+    E-posta: <a href="mailto:info@abdullah-alaswad.link">info@abdullah-alaswad.link</a><br>
+    Diğer iletişim bilgileri: <a href="https://abdullah-alaswad.link/impressum" rel="noopener">Künye</a>
+  </p>
+
+  <h2>2. İşlemenin amaçları</h2>
+  <p>Kişisel verileri şu amaçlarla işliyoruz:</p>
+  <ul>
+    <li>hesapları oluşturmak ve yönetmek, kullanıcıların oturum açmasını sağlamak;</li>
+    <li>kullanıcıların anket oluşturmasına, yayınlamasına ve yönetmesine olanak tanımak;</li>
+    <li>katılımcıların anketleri açmasına ve yanıt göndermesine olanak tanımak;</li>
+    <li>gönderilen yanıtları ilgili anketin oluşturucusuna göstermek;</li>
+    <li>hizmeti güvence altına almak, kötüye kullanımı önlemek ve teknik hataları teşhis etmek; ve</li>
+    <li>onay verdiğiniz isteğe bağlı ayarları hatırlamak.</li>
+  </ul>
+
+  <h2>3. Hangi verileri işliyoruz</h2>
+  <p>Bu verileri hizmeti kullandığınızda doğrudan sizden topluyoruz.</p>
+
+  <h3>Hesap verileri</h3>
+  <p>
+    Hesap oluşturduğunuzda kullanıcı adınızı, e-posta adresinizi, parolanızı,
+    hesap durumunuzu ve rolünüzü işliyoruz. Parolalar düz metin olarak
+    saklanmaz. PHP'nin <code>PASSWORD_DEFAULT</code> algoritmasıyla oluşturulan
+    tuzlanmış tek yönlü özetler olarak saklanır; mevcut sunucu yapılandırmasında
+    bu bcrypt'tir. Önceki sürümlerden kalan eski özetler, bir sonraki başarılı
+    girişten sonra bcrypt ile değiştirilir.
+  </p>
+
+  <h3>Anket ve yanıt verileri</h3>
+  <p>
+    Anketleri, soruları, yanıt seçeneklerini, adımları ve gönderdiğiniz
+    yanıtları saklıyoruz. Bir anket adınızı, e-posta adresinizi veya başka
+    bilgilerinizi sorarsa, bu içerik yanıtınızla birlikte saklanır ve o anketin
+    oluşturucusuna gösterilir.
+  </p>
+
+  <h3>Teknik veriler</h3>
+  <p>
+    Oturumunuzu açık tutmak için gereken oturum verilerini, çerez seçiminizin
+    durumunu, gizlilik bildirimini gizlemeye yönelik isteğe bağlı tercihi ve
+    sunucu günlük verilerini (IP adresi, erişim tarihi ve saati, istenen URL,
+    tarayıcı/kullanıcı aracısı ve HTTP durum kodu gibi) işliyoruz.
+  </p>
+
+  <h2>4. Hukuki dayanaklar</h2>
+  <ul>
+    <li>
+      <strong>GDPR md. 6(1)(b)</strong> – hesabınız, anketlere katılımınız ve
+      gönderilen yanıtlar dahil olmak üzere talep ettiğiniz hizmeti sunmak için
+      işleme gereklidir.
+    </li>
+    <li>
+      <strong>GDPR md. 6(1)(f)</strong> – güvenli ve güvenilir bir hizmet
+      işletmek, kötüye kullanımı önlemek ve sorun gidermek konusundaki meşru
+      menfaatlerimiz için işleme gereklidir. Sunucu günlükleri ve güvenlik
+      önlemleri buna dayanır.
+    </li>
+    <li>
+      <strong>GDPR md. 6(1)(a)</strong> – isteğe bağlı tercihlerin (gizlilik
+      bildirimini gizleme gibi) işlenmesi onayınıza dayanır. Onayınızı geleceğe
+      etkili olacak şekilde istediğiniz zaman geri çekebilirsiniz.
+    </li>
+    <li>
+      <strong>GDPR md. 6(1)(c)</strong> – yasal yükümlülüklere uymak için
+      verileri saklamamız gerektiğinde.
+    </li>
+  </ul>
+  <p>
+    Cihazınızda bilgi saklamak için § 25 TDDDG'ye dayanıyoruz. Kesinlikle
+    gerekli depolama § 25(2) TDDDG kapsamında kullanılır. Diğer depolama
+    yalnızca § 25(1) TDDDG kapsamındaki onayınızla kullanılır.
+  </p>
+
+  <h2>5. Çerezler ve tarayıcı depolaması</h2>
+  <ul>
+    <li>
+      <strong>Oturum çerezi (kesinlikle gerekli).</strong> Oturumunuzu açık
+      tutar, arayüz dilinizi oturum için saklar ve istekler arasında form ve
+      güvenlik verilerini taşır. Hukuki dayanak: § 25(2) TDDDG ve GDPR md.
+      6(1)(b). Oturum sona erdiğinde veya süresi dolduğunda silinir.
+    </li>
+    <li>
+      <strong><code>localStorage</code> içindeki onay durumu
+      (<code>questionnaire_consent</code>).</strong> İsteğe bağlı depolamayı
+      kabul edip etmediğinizi hatırlar, böylece tekrar sormayız. Seçiminizi
+      belgelemek ve dikkate almak için saklanır.
+    </li>
+    <li>
+      <strong>İsteğe bağlı bildirim çerezi
+      (<code>questionnaire_notice_dismissed</code>).</strong> Yalnızca isteğe
+      bağlı depolamayı kabul eder ve gizlilik bildirimini kapatırsanız yedi
+      güne kadar ayarlanır. Bildirimi gizli tutar. Hukuki dayanak: § 25(1)
+      TDDDG ve GDPR md. 6(1)(a).
+    </li>
+    <li>
+      <strong>İsteğe bağlı dil çerezi
+      (<code>questionnaire_locale</code>).</strong> Yalnızca isteğe bağlı
+      depolamayı kabul ederseniz bir yıla kadar ayarlanır; böylece seçtiğiniz
+      arayüz dili bir sonraki ziyaretinizde hatırlanır. Onay olmadan dil
+      yalnızca oturumunuzda tutulur. Hukuki dayanak: § 25(1) TDDDG ve GDPR md.
+      6(1)(a).
+    </li>
+  </ul>
+  <p>
+    Reklam, analiz veya siteler arası izleme hizmetleri kullanmıyoruz. Arayüz
+    diliniz oturumunuzda ve yalnızca onayınızla yukarıda açıklanan isteğe bağlı
+    dil çerezinde saklanır.
+  </p>
+  <p>
+    Seçiminizi altbilgideki „Çerez ayarları“ üzerinden istediğiniz zaman
+    değiştirebilir veya geri çekebilirsiniz. Saklanan verileri tarayıcı
+    ayarlarınızdan da silebilirsiniz. İsteğe bağlı depolamayı reddetmek hizmeti
+    kullanmanızı etkilemez.
+  </p>
+
+  <h2>6. Alıcılar ve barındırma</h2>
+  <p>
+    Hizmet, veri sorumlusu için işletilen sunucu altyapısında barındırılır.
+    İşleme Almanya'da gerçekleşir. Üçüncü ülkelere aktarım
+    amaçlanmamaktadır. Bir hizmet sağlayıcı kullanılırsa, verileri bizim adımıza
+    GDPR md. 28 uyarınca işler ve veriler AEA dışında işleniyorsa yalnızca
+    yeterlilik kararı veya GDPR md. 45 ya da 46 kapsamındaki uygun güvenceler
+    temelinde işler.
+  </p>
+  <p>
+    Bir anketin oluşturucuları, o ankete gönderilen yanıtları uygulama içinde
+    görebilir. Başka birinin anketini yanıtlarsanız, o oluşturucu yanıtınızın
+    içeriği bakımından ayrı bir veri sorumlusu olabilir; bu verilerle ilgili
+    talepler için lütfen onlarla iletişime geçin.
+  </p>
+  <p>Kişisel verileri satmıyor ve reklam amacıyla paylaşmıyoruz.</p>
+
+  <h2>7. Saklama süresi</h2>
+  <p>
+    Kişisel verileri yalnızca yukarıdaki amaçlar için gerekli olduğu sürece veya
+    yasaların gerektirdiği şekilde saklarız:
+  </p>
+  <ul>
+    <li>Hesap verileri hesap silinene kadar saklanır.</li>
+    <li>
+      Anketler ve yanıtlar, daha kısa bir süre geçerli olmadıkça anket veya
+      ilgili hesap silinene kadar saklanır.
+    </li>
+    <li>Oturum verileri oturum sona erdiğinde veya süresi dolduğunda silinir.</li>
+    <li>
+      Onay durumunuz geri çekene veya tarayıcı depolamanızı temizleyene kadar
+      kalır; isteğe bağlı bildirim çerezi yedi gün sonra sona erer.
+    </li>
+    <li>
+      Sunucu günlükleri güvenlik ve sorun giderme için kısa bir süre saklanır
+      ve ardından silinir.
+    </li>
+  </ul>
+  <p>
+    Veriler artık gerekli olmadığında silinir veya anonimleştirilir. Yasal
+    saklama yükümlülükleri bundan etkilenmez.
+  </p>
+
+  <h2>8. Haklarınız</h2>
+  <p>GDPR kapsamında şu haklara sahipsiniz:</p>
+  <ul>
+    <li>verilerinize erişim (md. 15);</li>
+    <li>yanlış verilerin düzeltilmesi (md. 16);</li>
+    <li>silme (md. 17);</li>
+    <li>işlemenin kısıtlanması (md. 18);</li>
+    <li>veri taşınabilirliği (md. 20);</li>
+    <li>meşru menfaatlere dayalı işlemeye itiraz (md. 21); ve</li>
+    <li>onayı istediğiniz zaman geri çekme (md. 7(3)).</li>
+  </ul>
+  <p>
+    Bu hakları kullanmak için
+    <a href="mailto:info@abdullah-alaswad.link">info@abdullah-alaswad.link</a>
+    adresine başvurun.
+  </p>
+  <p>
+    Ayrıca bir denetim makamına şikâyette bulunma hakkınız vardır (GDPR md.
+    77). Bizim için yetkili makam:
+  </p>
+  <p>
+    Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br>
+    Postfach 20 04 44<br>
+    40102 Düsseldorf<br>
+    Almanya<br>
+    Telefon: +49 211 38424-0<br>
+    E-posta: <a href="mailto:poststelle@ldi.nrw.de">poststelle@ldi.nrw.de</a><br>
+    <a href="https://www.ldi.nrw.de" rel="noopener">https://www.ldi.nrw.de</a>
+  </p>
+
+  <h2>9. Otomatik karar verme yok</h2>
+  <p>
+    Size karşı hukuki sonuç doğuran veya sizi benzer şekilde önemli ölçüde
+    etkileyen otomatik karar verme, profil çıkarma dahil, kullanmıyoruz (GDPR
+    md. 22).
+  </p>
+
+  <h2>10. Güvenlik</h2>
+  <p>
+    Kişisel verileri korumak için uygun teknik ve idari önlemler kullanıyoruz;
+    bunlar arasında iletim şifrelemesi (HTTPS), özetlenmiş parolalar, erişim
+    kontrolleri ve düzenli yazılım güncellemeleri bulunur.
+  </p>
+
+  <h2>11. Çocuklar</h2>
+  <p>
+    Hizmet çocuklara yönelik değildir ve 16 yaşından küçük çocukların kullanımı
+    için tasarlanmamıştır.
+  </p>
+
+  <h2>12. Bu politikanın değişiklikleri</h2>
+  <p>
+    İşleme veya yasal gereklilikler değiştiğinde bu politikayı
+    güncelleyebiliriz. Güncel sürüm her zaman bu sayfada bulunur.
+  </p>
+</section>

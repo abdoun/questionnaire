@@ -174,7 +174,7 @@ attender.msg.next: "Nächster Schritt"
 attender.msg.required: "Bitte füllen Sie alle Pflichtfelder aus"
 
 privacy.title: "Datenschutzerklärung"
-privacy.language_notice: "Diese Datenschutzerklärung ist derzeit nur auf Englisch verfügbar. Die englische Fassung ist maßgeblich."
+privacy.language_notice: "Diese Übersetzung dient der Information. Im Zweifel ist die englische Fassung maßgeblich."
 
 placeholder.hello: "Hallo %name%"
 placeholder.from: "Diese freundliche Nachricht kommt von:"

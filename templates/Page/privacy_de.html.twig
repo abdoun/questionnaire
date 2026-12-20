@@ -1,0 +1,248 @@
+<section class="my-5" aria-labelledby="privacy-title" lang="de">
+  <div class="alert alert-info" role="note">
+    {{ 'privacy.language_notice'|trans }}
+  </div>
+  <h1 id="privacy-title">Datenschutzerklärung</h1>
+  <p class="text-muted"><small>Zuletzt aktualisiert: 20. Dezember 2026</small></p>
+
+  <p class="lead">
+    Diese Erklärung beschreibt, wie personenbezogene Daten verarbeitet werden,
+    wenn Sie Questionnaire (den „Dienst“) nutzen. Questionnaire ist ein nicht
+    kommerzielles Projekt.
+  </p>
+
+  <h2>1. Verantwortlicher</h2>
+  <p>
+    Abdullah Alaswad<br>
+    Kammerstr. 104<br>
+    47057 Duisburg<br>
+    Deutschland
+  </p>
+  <p>
+    E-Mail: <a href="mailto:info@abdullah-alaswad.link">info@abdullah-alaswad.link</a><br>
+    Weitere Kontaktdaten: <a href="https://abdullah-alaswad.link/impressum" rel="noopener">Impressum</a>
+  </p>
+
+  <h2>2. Zwecke der Verarbeitung</h2>
+  <p>Wir verarbeiten personenbezogene Daten, um:</p>
+  <ul>
+    <li>Konten zu erstellen und zu verwalten und Nutzer anzumelden;</li>
+    <li>Nutzern das Erstellen, Veröffentlichen und Verwalten von Fragebögen zu ermöglichen;</li>
+    <li>Teilnehmenden das Öffnen von Fragebögen und das Absenden von Antworten zu ermöglichen;</li>
+    <li>eingereichte Antworten dem Ersteller des jeweiligen Fragebogens anzuzeigen;</li>
+    <li>den Dienst abzusichern, Missbrauch zu verhindern und technische Fehler zu diagnostizieren; und</li>
+    <li>optionale Einstellungen zu speichern, denen Sie zugestimmt haben.</li>
+  </ul>
+
+  <h2>3. Welche Daten wir verarbeiten</h2>
+  <p>Wir erheben diese Daten direkt bei Ihnen, wenn Sie den Dienst nutzen.</p>
+
+  <h3>Kontodaten</h3>
+  <p>
+    Wenn Sie ein Konto erstellen, verarbeiten wir Ihren Benutzernamen, Ihre
+    E-Mail-Adresse, Ihr Passwort, Ihren Kontostatus und Ihre Rolle. Passwörter
+    werden nicht im Klartext gespeichert. Sie werden als gesalzene
+    Einweg-Hashes gespeichert, die mit PHPs
+    <code>PASSWORD_DEFAULT</code>-Algorithmus erzeugt werden; auf der aktuellen
+    Serverkonfiguration ist das bcrypt. Alt-Hashes aus früheren Versionen
+    werden nach der nächsten erfolgreichen Anmeldung durch bcrypt ersetzt.
+  </p>
+
+  <h3>Fragebogen- und Antwortdaten</h3>
+  <p>
+    Wir speichern Fragebögen, Fragen, Antwortmöglichkeiten, Schritte und die
+    von Ihnen eingereichten Antworten. Wenn ein Fragebogen nach Ihrem Namen,
+    Ihrer E-Mail-Adresse oder anderen Informationen fragt, werden diese Inhalte
+    zusammen mit Ihrer Antwort gespeichert und dem Ersteller des Fragebogens
+    angezeigt.
+  </p>
+
+  <h3>Technische Daten</h3>
+  <p>
+    Wir verarbeiten die Sitzungsdaten, die erforderlich sind, um Sie angemeldet
+    zu halten, den Status Ihrer Cookie-Entscheidung, eine optionale Einstellung
+    zum Ausblenden des Datenschutzhinweises sowie Server-Logdaten (etwa
+    IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene URL,
+    Browser/User-Agent und HTTP-Statuscode).
+  </p>
+
+  <h2>4. Rechtsgrundlagen</h2>
+  <ul>
+    <li>
+      <strong>Art. 6 Abs. 1 lit. b DSGVO</strong> – die Verarbeitung ist
+      erforderlich, um den von Ihnen angeforderten Dienst bereitzustellen,
+      einschließlich Ihres Kontos, der Teilnahme an Fragebögen und der
+      eingereichten Antworten.
+    </li>
+    <li>
+      <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> – die Verarbeitung ist
+      erforderlich für unsere berechtigten Interessen am Betrieb eines sicheren
+      und zuverlässigen Dienstes, an der Missbrauchsverhinderung und an der
+      Fehlerdiagnose. Server-Logs und Sicherheitsmaßnahmen stützen sich darauf.
+    </li>
+    <li>
+      <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> – die Verarbeitung optionaler
+      Einstellungen (etwa das Ausblenden des Datenschutzhinweises) beruht auf
+      Ihrer Einwilligung. Sie können die Einwilligung jederzeit mit Wirkung für
+      die Zukunft widerrufen.
+    </li>
+    <li>
+      <strong>Art. 6 Abs. 1 lit. c DSGVO</strong> – soweit wir Daten zur
+      Erfüllung rechtlicher Pflichten aufbewahren müssen.
+    </li>
+  </ul>
+  <p>
+    Für das Speichern von Informationen auf Ihrem Endgerät stützen wir uns auf
+    § 25 TDDDG. Unbedingt erforderliche Speicherung erfolgt nach § 25 Abs. 2
+    TDDDG. Andere Speicherung erfolgt nur mit Ihrer Einwilligung nach § 25
+    Abs. 1 TDDDG.
+  </p>
+
+  <h2>5. Cookies und Browser-Speicherung</h2>
+  <ul>
+    <li>
+      <strong>Sitzungs-Cookie (unbedingt erforderlich).</strong> Hält Sie
+      angemeldet, speichert Ihre Oberflächensprache für die Sitzung und
+      überträgt Formular- und Sicherheitsdaten zwischen Anfragen.
+      Rechtsgrundlage: § 25 Abs. 2 TDDDG und Art. 6 Abs. 1 lit. b DSGVO. Es
+      wird gelöscht, wenn die Sitzung endet oder abläuft.
+    </li>
+    <li>
+      <strong>Einwilligungsstatus in <code>localStorage</code>
+      (<code>questionnaire_consent</code>).</strong> Merkt sich, ob Sie die
+      optionale Speicherung akzeptiert oder abgelehnt haben, damit wir nicht
+      erneut fragen. Die Speicherung dient der Dokumentation und Beachtung
+      Ihrer Wahl.
+    </li>
+    <li>
+      <strong>Optionales Hinweis-Cookie
+      (<code>questionnaire_notice_dismissed</code>).</strong> Wird für bis zu
+      sieben Tage nur gesetzt, wenn Sie die optionale Speicherung akzeptieren
+      und den Datenschutzhinweis schließen. Es hält den Hinweis ausgeblendet.
+      Rechtsgrundlage: § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.
+    </li>
+    <li>
+      <strong>Optionales Sprach-Cookie
+      (<code>questionnaire_locale</code>).</strong> Wird für bis zu ein Jahr
+      nur gesetzt, wenn Sie die optionale Speicherung akzeptieren, damit Ihre
+      gewählte Oberflächensprache beim nächsten Besuch gespeichert bleibt. Ohne
+      Einwilligung wird die Sprache nur in Ihrer Sitzung gehalten.
+      Rechtsgrundlage: § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.
+    </li>
+  </ul>
+  <p>
+    Wir nutzen keine Werbe-, Analyse- oder seitenübergreifenden
+    Trackingdienste. Ihre Oberflächensprache wird in Ihrer Sitzung und – nur
+    mit Ihrer Einwilligung – in dem oben beschriebenen optionalen Sprach-Cookie
+    gespeichert.
+  </p>
+  <p>
+    Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ im Footer ändern
+    oder widerrufen. Sie können gespeicherte Daten auch über Ihre
+    Browsereinstellungen löschen. Die Ablehnung der optionalen Speicherung
+    beeinträchtigt Ihre Nutzung des Dienstes nicht.
+  </p>
+
+  <h2>6. Empfänger und Hosting</h2>
+  <p>
+    Der Dienst wird auf Serverinfrastruktur gehostet, die für den
+    Verantwortlichen betrieben wird. Die Verarbeitung findet in Deutschland
+    statt. Eine Übermittlung in Drittländer ist nicht beabsichtigt. Wird ein
+    Dienstleister eingesetzt, verarbeitet er Daten in unserem Auftrag nach
+    Art. 28 DSGVO und – soweit Daten außerhalb des EWR verarbeitet werden –
+    nur auf Grundlage eines Angemessenheitsbeschlusses oder geeigneter
+    Garantien nach Art. 45 oder 46 DSGVO.
+  </p>
+  <p>
+    Ersteller eines Fragebogens können die zu diesem Fragebogen eingereichten
+    Antworten innerhalb der Anwendung einsehen. Wenn Sie einen Fragebogen einer
+    anderen Person beantworten, kann dieser Ersteller für den Inhalt Ihrer
+    Antwort ein eigener Verantwortlicher sein; wenden Sie sich für Anfragen zu
+    diesen Daten bitte an ihn.
+  </p>
+  <p>Wir verkaufen keine personenbezogenen Daten und teilen sie nicht zu Werbezwecken.</p>
+
+  <h2>7. Speicherdauer</h2>
+  <p>
+    Wir bewahren personenbezogene Daten nur so lange auf, wie es für die oben
+    genannten Zwecke erforderlich ist oder gesetzlich vorgeschrieben ist:
+  </p>
+  <ul>
+    <li>Kontodaten werden bis zur Löschung des Kontos aufbewahrt.</li>
+    <li>
+      Fragebögen und Antworten werden bis zur Löschung des Fragebogens oder des
+      jeweiligen Kontos aufbewahrt, sofern keine kürzere Frist gilt.
+    </li>
+    <li>Sitzungsdaten werden gelöscht, wenn die Sitzung endet oder abläuft.</li>
+    <li>
+      Ihr Einwilligungsstatus bleibt bestehen, bis Sie ihn widerrufen oder
+      Ihren Browserspeicher leeren; das optionale Hinweis-Cookie läuft nach
+      sieben Tagen ab.
+    </li>
+    <li>
+      Server-Logs werden für einen kurzen Zeitraum zur Sicherheit und
+      Fehlerdiagnose aufbewahrt und danach gelöscht.
+    </li>
+  </ul>
+  <p>
+    Wenn Daten nicht mehr benötigt werden, werden sie gelöscht oder
+    anonymisiert. Gesetzliche Aufbewahrungspflichten bleiben unberührt.
+  </p>
+
+  <h2>8. Ihre Rechte</h2>
+  <p>Nach der DSGVO haben Sie das Recht auf:</p>
+  <ul>
+    <li>Auskunft über Ihre Daten (Art. 15);</li>
+    <li>Berichtigung unrichtiger Daten (Art. 16);</li>
+    <li>Löschung (Art. 17);</li>
+    <li>Einschränkung der Verarbeitung (Art. 18);</li>
+    <li>Datenübertragbarkeit (Art. 20);</li>
+    <li>Widerspruch gegen die Verarbeitung aufgrund berechtigter Interessen (Art. 21); und</li>
+    <li>jederzeitigen Widerruf der Einwilligung (Art. 7 Abs. 3).</li>
+  </ul>
+  <p>
+    Zur Ausübung dieser Rechte kontaktieren Sie
+    <a href="mailto:info@abdullah-alaswad.link">info@abdullah-alaswad.link</a>.
+  </p>
+  <p>
+    Sie haben außerdem das Recht, sich bei einer Aufsichtsbehörde zu beschweren
+    (Art. 77 DSGVO). Zuständig für uns ist:
+  </p>
+  <p>
+    Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br>
+    Postfach 20 04 44<br>
+    40102 Düsseldorf<br>
+    Deutschland<br>
+    Telefon: +49 211 38424-0<br>
+    E-Mail: <a href="mailto:poststelle@ldi.nrw.de">poststelle@ldi.nrw.de</a><br>
+    <a href="https://www.ldi.nrw.de" rel="noopener">https://www.ldi.nrw.de</a>
+  </p>
+
+  <h2>9. Keine automatisierte Entscheidungsfindung</h2>
+  <p>
+    Wir nutzen keine automatisierte Entscheidungsfindung einschließlich
+    Profiling, die Ihnen gegenüber rechtliche Wirkung entfaltet oder Sie in
+    ähnlicher Weise erheblich beeinträchtigt (Art. 22 DSGVO).
+  </p>
+
+  <h2>10. Sicherheit</h2>
+  <p>
+    Wir setzen geeignete technische und organisatorische Maßnahmen zum Schutz
+    personenbezogener Daten ein, darunter Transportverschlüsselung (HTTPS),
+    gehashte Passwörter, Zugriffskontrollen und regelmäßige
+    Softwareaktualisierungen.
+  </p>
+
+  <h2>11. Kinder</h2>
+  <p>
+    Der Dienst richtet sich nicht an Kinder und ist nicht für die Nutzung durch
+    Kinder unter 16 Jahren bestimmt.
+  </p>
+
+  <h2>12. Änderungen dieser Erklärung</h2>
+  <p>
+    Wir können diese Erklärung aktualisieren, wenn sich die Verarbeitung oder
+    die rechtlichen Anforderungen ändern. Die aktuelle Fassung ist stets auf
+    dieser Seite verfügbar.
+  </p>
+</section>
