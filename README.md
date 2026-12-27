@@ -70,6 +70,32 @@ usage down to about 100 MiB. `MALLOC_ARENA_MAX=2` keeps glibc from creating one 
 arena per CPU core, and `mem_limit: 160M` caps the container as a safety net.
 Raise these values if the workload grows.
 
+## Inactive account cleanup
+
+The `users` table tracks `created_at`, `updated_at` and `last_login_at`. The
+janitor command removes accounts whose latest login (or creation date, if the
+account has never been used for a login) is older than the threshold, together
+with their questionnaires, steps, questions, suggestions, answers, participant
+records, sessions and log entries via `UserDeletionService`:
+
+```sh
+php bin/console app:users:delete-inactive --dry-run
+php bin/console app:users:delete-inactive
+php bin/console app:users:delete-inactive --days=180
+```
+
+By default the threshold is 90 days. Admin accounts and accounts with no
+timestamps (e.g. imported before this feature) are skipped so they can be
+reviewed manually. If statutory retention obligations apply to particular
+records, handle those accounts separately instead of running the janitor on
+them.
+
+Schedule it daily with cron, for example:
+
+```cron
+15 3 * * * cd /var/www/html/questionnaire && php bin/console app:users:delete-inactive --no-interaction >> /var/log/questionnaire-janitor.log 2>&1
+```
+
 ## Tests
 
 Run the PHPUnit test suite with:

@@ -19,6 +19,28 @@ class UsersRepository extends ServiceEntityRepository
         parent::__construct($registry, Users::class);
     }
 
+    /**
+     * Accounts whose latest known login (or creation, for accounts that never
+     * logged in) is older than the cutoff. Admin accounts and accounts without
+     * any timestamp are excluded: they must be reviewed manually.
+     *
+     * @return Users[]
+     */
+    public function findInactiveSince(\DateTimeInterface $cutoff): array
+    {
+        return $this->createQueryBuilder('u')
+            ->where('u.level != :admin')
+            ->andWhere(
+                '(u.lastLoginAt IS NOT NULL AND u.lastLoginAt < :cutoff)'
+                .' OR (u.lastLoginAt IS NULL AND u.createdAt IS NOT NULL AND u.createdAt < :cutoff)'
+            )
+            ->setParameter('admin', 'admin')
+            ->setParameter('cutoff', $cutoff)
+            ->orderBy('u.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     // /**
     //  * @return Users[] Returns an array of Users objects
     //  */

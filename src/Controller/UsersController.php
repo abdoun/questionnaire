@@ -141,6 +141,7 @@ class UsersController extends AbstractController
                     $user->setPassword(password_hash((string) $user->getPassword(), PASSWORD_DEFAULT));
                     $user->setActive(true);
                     $user->setLevel('user');
+                    $user->setLastLoginAt(new \DateTimeImmutable());
 
                     $entityManager = $this->doctrine->getManager();
                     $entityManager->persist($user);
@@ -195,8 +196,9 @@ class UsersController extends AbstractController
                 $msg = $this->translator->trans('auth.login.msg.success');
                 if (password_needs_rehash((string) $user->getPassword(), PASSWORD_DEFAULT)) {
                     $user->setPassword(password_hash($password, PASSWORD_DEFAULT));
-                    $this->doctrine->getManager()->flush();
                 }
+                $user->setLastLoginAt(new \DateTimeImmutable());
+                $this->doctrine->getManager()->flush();
                 $this->requestStack->getSession()->set('username',$request->get('username'));
                 return $this->redirectToRoute('users_dashboard');
             }
